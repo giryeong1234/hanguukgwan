@@ -383,6 +383,117 @@ a {
   background: rgba(255, 255, 255, 0.22);
 }
 
+.btn-uber {
+  background: #142328;
+  color: #ffffff;
+  border-color: rgba(6, 193, 103, 0.55);
+}
+
+.btn-uber:hover {
+  background: #06c167;
+  color: #0b1611;
+  border-color: #06c167;
+  transform: translateY(-1px);
+}
+
+.btn-didi {
+  background: #ff7d41;
+  color: #ffffff;
+  border-color: #ff7d41;
+}
+
+.btn-didi:hover {
+  background: #e96a2e;
+  border-color: #e96a2e;
+  transform: translateY(-1px);
+}
+
+.delivery-cta-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.delivery-label {
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(250, 245, 236, 0.72);
+}
+
+.app-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.app-dot-uber {
+  background: #06c167;
+}
+
+.btn-uber:hover .app-dot-uber {
+  background: #0b1611;
+}
+
+.app-dot-didi {
+  background: #ffffff;
+}
+
+.visit-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+}
+
+.modal-title-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-right: 2rem;
+  margin-bottom: 0.65rem;
+}
+
+.modal-title-row .modal-title {
+  margin-bottom: 0;
+  padding-right: 0;
+}
+
+.modal-price {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.size-price-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.55rem;
+}
+
+.size-price-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.size-price-chip span {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.size-price-chip strong {
+  font-size: 0.94rem;
+  color: var(--accent);
+}
+
 .btn-dark {
   background: #221c18;
   color: #faf5ec;
@@ -1887,7 +1998,8 @@ a {
   .menu-grid,
   .combos-grid,
   .story-grid,
-  .visit-layout {
+  .visit-layout,
+  .visit-grid-3 {
     grid-template-columns: 1fr;
   }
 
