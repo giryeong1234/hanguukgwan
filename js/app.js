@@ -82,7 +82,8 @@
   }
 
   function formatAud(num) {
-    return "$" + Number(num || 0).toFixed(2);
+    const n = Number(num || 0);
+    return Number.isInteger(n) ? "$" + n : "$" + n.toFixed(2);
   }
 
   function getDisplayPrice(item) {
@@ -125,10 +126,15 @@
       const now = new Date();
       const parts = new Intl.DateTimeFormat("en-AU", {
         timeZone: DATA.restaurant.timezone,
+        weekday: "short",
         hour: "2-digit",
         minute: "2-digit",
         hour12: false
       }).formatToParts(now);
+
+      const weekdayStr = parts.find((p) => p.type === "weekday").value;
+      const dayMap = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+      const dayNum = dayMap[weekdayStr] ?? -1;
 
       const h = parseInt(parts.find((p) => p.type === "hour").value, 10);
       const m = parseInt(parts.find((p) => p.type === "minute").value, 10);
@@ -144,7 +150,10 @@
       const hrs = DATA.restaurant.hours;
       dom.liveStatusPill.classList.remove("is-break", "is-closed");
 
-      if (decimalHour >= hrs.lunchStart && decimalHour < hrs.lunchEnd) {
+      if (Array.isArray(hrs.closedDays) && hrs.closedDays.includes(dayNum)) {
+        dom.liveStatusPill.classList.add("is-closed");
+        dom.liveStatusText.textContent = t("statusClosedWed");
+      } else if (decimalHour >= hrs.lunchStart && decimalHour < hrs.lunchEnd) {
         dom.liveStatusText.textContent = t("statusOpenLunch");
       } else if (decimalHour >= hrs.dinnerStart && decimalHour < hrs.dinnerEnd) {
         dom.liveStatusText.textContent = t("statusOpenDinner");
@@ -201,7 +210,7 @@
               <span class="sig-price-pill">${escapeHtml(priceInfo.main)}</span>
             </div>
             <div class="sig-body">
-              <span class="sig-sub">${escapeHtml(item.subLabel)}</span>
+              <span class="sig-sub">${item.code ? `<span class="dish-code">${escapeHtml(item.code)}</span> ` : ""}${escapeHtml(item.subLabel)}</span>
               <h3 class="sig-name">${escapeHtml(localized.name)}</h3>
               <p class="sig-desc">${escapeHtml(localized.desc)}</p>
               <div class="sig-footer">
@@ -242,6 +251,7 @@
     if (state.query.trim()) {
       const q = state.query.trim().toLowerCase();
       const haystack = [
+        item.code || "",
         item.subLabel,
         item.ko.name,
         item.ko.desc,
@@ -306,7 +316,7 @@
                 <div>
                   <div class="dish-head">
                     <div>
-                      <span class="dish-sub">${escapeHtml(item.subLabel)}</span>
+                      <span class="dish-sub">${item.code ? `<span class="dish-code">${escapeHtml(item.code)}</span> ` : ""}${escapeHtml(item.subLabel)}</span>
                       <h4 class="dish-name">${escapeHtml(localized.name)}</h4>
                     </div>
                     <div class="dish-price">
@@ -324,12 +334,14 @@
           })
           .join("");
 
+        const noteText = cat.note && cat.note[state.lang];
         return `
           <div class="menu-category-block">
             <div class="menu-category-heading">
               <h3>${escapeHtml(cat[state.lang])}</h3>
               <span class="cat-count">${itemsInCat.length}</span>
             </div>
+            ${noteText ? `<p class="cat-note">${escapeHtml(noteText)}</p>` : ""}
             <div class="menu-grid">${cardsHtml}</div>
           </div>
         `;
@@ -370,7 +382,7 @@
       dom.modalMedia.hidden = true;
     }
 
-    dom.modalSub.textContent = item.subLabel;
+    dom.modalSub.textContent = (item.code ? `${item.code} · ` : "") + item.subLabel;
     dom.modalTitle.textContent = localized.name;
     dom.modalPrice.textContent = priceInfo.main;
     dom.modalBadges.innerHTML = buildBadgesHtml(item);

@@ -1,9 +1,7 @@
 /* ==========================================================================
-   Han Guuk Kwan (한국관 · 韓國館) — Melbourne CBD
-   Trilingual Menu Data (KO / EN / ZH) & Store Configuration
-   --------------------------------------------------------------------------
-   가격이나 메뉴를 수정하려면 아래 `items` 배열의 `price` 또는 `sizes` 값을
-   편집하면 웹사이트 전체와 장바구니 계산에 즉시 반영됩니다.
+   Han Guuk Kwan / Han Guuk Guan (한국관 · 韓國館) — Melbourne CBD
+   Official In-Store Digital Menu (KO / EN / ZH)
+   Synced with physical hall menu board & Uber Eats store details
    ========================================================================== */
 
 window.HGK_DATA = {
@@ -14,18 +12,19 @@ window.HGK_DATA = {
     address: "13A Victoria Street, Melbourne VIC 3000",
     phoneDisplay: "+61 3 9639 1747",
     phoneHref: "tel:+61396391747",
-    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Han+Guuk+Kwan+13A+Victoria+St+Melbourne+VIC+3000",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=Han+Guuk+Guan+13A+Victoria+St+Melbourne+VIC+3000",
     delivery: {
-      uberEatsUrl: "https://www.ubereats.com/au/search?q=Han+Guuk+Guan+Melbourne",
+      uberEatsUrl: "https://www.ubereats.com/store/han-guuk-guan/Rp9tmGFkTsO0WGfsZnsFog?diningMode=DELIVERY&ps=1&sc=SEARCH_SUGGESTION",
       didiUrl: "https://www.didiglobal.com/"
     },
     currency: "AUD",
     timezone: "Australia/Melbourne",
     hours: {
-      lunchStart: 11.5, // 11:30
-      lunchEnd: 15.0,   // 15:00
-      dinnerStart: 17.0,// 17:00
-      dinnerEnd: 22.0   // 22:00
+      closedDays: [3],   // Wednesday closed (0=Sun ... 3=Wed ... 6=Sat)
+      lunchStart: 12.0,  // 12:00 PM
+      lunchEnd: 14.0,    // 2:00 PM
+      dinnerStart: 17.0, // 5:00 PM
+      dinnerEnd: 20.5    // 8:30 PM
     }
   },
 
@@ -38,15 +37,16 @@ window.HGK_DATA = {
       navVisit: "매장 안내",
       heroEyebrow: "13A Victoria St · 멜버른 시티",
       heroTitle: "한국관 메뉴판",
-      heroLead: "매장 식사는 홀에서 바로 주문하실 수 있으며, 배달 주문은 아래 Uber Eats 또는 DiDi 앱을 이용해 주세요.",
+      heroLead: "매장 식사는 홀에서 메뉴 번호로 편하게 주문하실 수 있으며, 배달은 아래 Uber Eats 또는 DiDi 앱을 이용해 주세요.",
       deliveryLabel: "배달 주문 · Delivery Apps",
       ctaUber: "Uber Eats 주문",
       ctaDidi: "DiDi 주문",
       heroCtaMenu: "메뉴판 보기",
-      statusOpenLunch: "현재 점심 영업 중",
-      statusOpenDinner: "현재 저녁 영업 중",
+      statusOpenLunch: "현재 점심 영업 중 (12:00–14:00)",
+      statusOpenDinner: "현재 저녁 영업 중 (17:00–20:30)",
       statusBreak: "브레이크 타임 · 오후 5시 재오픈",
-      statusClosed: "영업 종료 · 매일 오전 11:30 오픈",
+      statusClosed: "영업 종료 · 낮 12:00 오픈",
+      statusClosedWed: "매주 수요일 정기 휴무",
       melbourneTimePrefix: "멜버른 현지 시각",
 
       sigEyebrow: "SIGNATURES",
@@ -54,19 +54,19 @@ window.HGK_DATA = {
 
       menuEyebrow: "MENU",
       menuTitle: "전체 메뉴판",
-      searchPlaceholder: "메뉴 검색 (예: 짜장, 짬뽕, 탕수육...)",
+      searchPlaceholder: "메뉴명 또는 번호 검색 (예: N1, 짜장면, 탕수육, SA1, 치킨...)",
       filterAll: "전체",
       filterSignature: "대표",
       filterSpicy: "매운맛",
-      filterVeg: "채식 옵션",
+      filterVeg: "채식 가능",
       badgeSignature: "대표",
       badgeSpicy: "매움",
-      badgeVeg: "채식 가능",
+      badgeVeg: "채식",
       badgeShare: "요리",
       emptyStateTitle: "조건에 맞는 메뉴가 없습니다",
-      emptyStateDesc: "검색어를 지우거나 다른 필터를 선택해 보세요.",
+      emptyStateDesc: "검색어를 지우거나 다른 카테고리를 선택해 보세요.",
       resetFiltersBtn: "필터 초기화",
-      priceFootnote: "* 모든 가격은 AUD(호주 달러) 기준이며 매장 사정에 따라 변동될 수 있습니다. 알레르기가 있으시면 홀 직원에게 미리 말씀해 주세요.",
+      priceFootnote: "* 표시된 가격은 멜버른 매장 홀 기준(AUD)이며, Uber Eats 등 배달 앱 가격은 다를 수 있습니다. 알레르기가 있으시면 주문 전 홀 직원에게 미리 말씀해 주세요.",
 
       visitEyebrow: "STORE INFO",
       visitTitle: "매장 안내",
@@ -75,16 +75,16 @@ window.HGK_DATA = {
       copyAddressBtn: "주소 복사",
       copiedText: "복사됨!",
       visitHoursLabel: "영업 시간",
-      visitHoursMain: "매일 영업 · Dine-in & Delivery",
-      visitHoursLunch: "점심 11:30 – 15:00",
-      visitHoursDinner: "저녁 17:00 – 22:00",
+      visitHoursMain: "목–화 영업 · 매주 수요일 휴무",
+      visitHoursLunch: "점심 12:00 PM – 2:00 PM",
+      visitHoursDinner: "저녁 5:00 PM – 8:30 PM (수요일 휴무)",
       visitPhoneLabel: "전화 문의",
       visitDeliverySub: "배달은 Uber Eats / DiDi 앱에서 주문 가능합니다.",
       visitCallBtn: "전화 걸기",
       visitMapBtn: "구글 지도",
 
       modalSizeLabel: "사이즈별 가격",
-      modalAllergenLabel: "알레르기 참고",
+      modalAllergenLabel: "참고 사항",
 
       footerRights: "한국관 (Han Guuk Kwan) · Melbourne CBD",
       backToTop: "맨 위로"
@@ -98,15 +98,16 @@ window.HGK_DATA = {
       navVisit: "Visit",
       heroEyebrow: "13A Victoria St · Melbourne CBD",
       heroTitle: "Han Guuk Kwan Menu",
-      heroLead: "Dine in and order directly with our hall staff, or order delivery via Uber Eats and DiDi below.",
+      heroLead: "Dine in and order directly with our hall staff by menu code, or order delivery via Uber Eats and DiDi below.",
       deliveryLabel: "Order Delivery",
       ctaUber: "Order on Uber Eats",
       ctaDidi: "Order on DiDi",
       heroCtaMenu: "Browse Menu",
-      statusOpenLunch: "Open Now · Lunch",
-      statusOpenDinner: "Open Now · Dinner",
+      statusOpenLunch: "Open Now · Lunch (12:00–2:00 PM)",
+      statusOpenDinner: "Open Now · Dinner (5:00–8:30 PM)",
       statusBreak: "Afternoon Break · Reopens 5:00 PM",
-      statusClosed: "Closed · Opens Daily 11:30 AM",
+      statusClosed: "Closed Now · Opens 12:00 PM",
+      statusClosedWed: "Closed Wednesdays",
       melbourneTimePrefix: "Melbourne Time",
 
       sigEyebrow: "SIGNATURES",
@@ -114,19 +115,19 @@ window.HGK_DATA = {
 
       menuEyebrow: "MENU",
       menuTitle: "Full Menu",
-      searchPlaceholder: "Search dishes (e.g. Jajang, Spicy, Prawn...)",
+      searchPlaceholder: "Search dish or code (e.g. N14, Jajang, Tangsuyuk, SA1...)",
       filterAll: "All",
       filterSignature: "Signature",
       filterSpicy: "Spicy",
-      filterVeg: "Veg Option",
+      filterVeg: "Veg",
       badgeSignature: "Signature",
       badgeSpicy: "Spicy",
-      badgeVeg: "Veg Option",
-      badgeShare: "Sharing",
+      badgeVeg: "Veg",
+      badgeShare: "Dish",
       emptyStateTitle: "No dishes match your filter",
       emptyStateDesc: "Try clearing your search or choosing another category.",
       resetFiltersBtn: "Reset Filters",
-      priceFootnote: "* All prices are in AUD and subject to change. Please inform our hall staff of any allergies before ordering.",
+      priceFootnote: "* All prices shown are dine-in AUD prices and may differ on delivery apps (Uber Eats / DiDi). Please inform our staff of any allergies before ordering.",
 
       visitEyebrow: "STORE INFO",
       visitTitle: "Visit Us",
@@ -135,16 +136,16 @@ window.HGK_DATA = {
       copyAddressBtn: "Copy Address",
       copiedText: "Copied!",
       visitHoursLabel: "Opening Hours",
-      visitHoursMain: "Open Daily · Dine-in & Delivery",
-      visitHoursLunch: "Lunch 11:30 AM – 3:00 PM",
-      visitHoursDinner: "Dinner 5:00 PM – 10:00 PM",
+      visitHoursMain: "Thu – Tue · Closed Wednesday",
+      visitHoursLunch: "Lunch 12:00 PM – 2:00 PM",
+      visitHoursDinner: "Dinner 5:00 PM – 8:30 PM (Wed Closed)",
       visitPhoneLabel: "Telephone",
       visitDeliverySub: "Delivery available via Uber Eats & DiDi.",
       visitCallBtn: "Call Us",
       visitMapBtn: "Google Maps",
 
       modalSizeLabel: "Sizes & Pricing",
-      modalAllergenLabel: "Allergen Info",
+      modalAllergenLabel: "Notes",
 
       footerRights: "Han Guuk Kwan (한국관) · Melbourne CBD",
       backToTop: "Top"
@@ -158,15 +159,16 @@ window.HGK_DATA = {
       navVisit: "门店信息",
       heroEyebrow: "13A Victoria St · 墨尔本市中心",
       heroTitle: "韓國館 菜单",
-      heroLead: "堂食请直接向店员点单；外卖请点击下方 Uber Eats 或 DiDi 下单。",
+      heroLead: "堂食可直接按菜品编号向店员点单；外卖请点击下方 Uber Eats 或 DiDi 下单。",
       deliveryLabel: "外卖点单 · Delivery Apps",
       ctaUber: "Uber Eats 外卖",
       ctaDidi: "DiDi 外卖",
       heroCtaMenu: "浏览菜单",
-      statusOpenLunch: "午市营业中",
-      statusOpenDinner: "晚市营业中",
+      statusOpenLunch: "午市营业中 (12:00–14:00)",
+      statusOpenDinner: "晚市营业中 (17:00–20:30)",
       statusBreak: "午休中 · 17:00 晚市开餐",
-      statusClosed: "已打烊 · 每日 11:30 营业",
+      statusClosed: "已打烊 · 12:00 营业",
+      statusClosedWed: "每周三休息",
       melbourneTimePrefix: "墨尔本时间",
 
       sigEyebrow: "SIGNATURES",
@@ -174,19 +176,19 @@ window.HGK_DATA = {
 
       menuEyebrow: "MENU",
       menuTitle: "完整菜单",
-      searchPlaceholder: "搜索菜品（如：炸酱面、海鲜、糖醋肉...）",
+      searchPlaceholder: "搜索菜品或编号（如：N1、炸酱面、糖醋肉、SA1...）",
       filterAll: "全部",
       filterSignature: "招牌",
       filterSpicy: "香辣",
-      filterVeg: "可选素食",
+      filterVeg: "素食",
       badgeSignature: "招牌",
       badgeSpicy: "辣",
-      badgeVeg: "可选素",
-      badgeShare: "例牌",
+      badgeVeg: "素食",
+      badgeShare: "大菜",
       emptyStateTitle: "未找到符合条件的菜品",
       emptyStateDesc: "请尝试清除搜索词或切换分类。",
       resetFiltersBtn: "重置筛选",
-      priceFootnote: "* 所有价格均为澳元 AUD，可能随时调整。如有过敏原，点餐时请提前告知店员。",
+      priceFootnote: "* 以上为堂食价格（澳元 AUD），外卖平台价格可能略有差异。如有食物过敏请点餐前告知店员。",
 
       visitEyebrow: "STORE INFO",
       visitTitle: "门店信息",
@@ -195,16 +197,16 @@ window.HGK_DATA = {
       copyAddressBtn: "复制地址",
       copiedText: "已复制！",
       visitHoursLabel: "营业时间",
-      visitHoursMain: "每日营业 · 堂食与外卖",
-      visitHoursLunch: "午市 11:30 – 15:00",
-      visitHoursDinner: "晚市 17:00 – 22:00",
+      visitHoursMain: "周四至周二营业 · 周三休息",
+      visitHoursLunch: "午市 12:00 PM – 2:00 PM",
+      visitHoursDinner: "晚市 5:00 PM – 8:30 PM（周三店休）",
       visitPhoneLabel: "联系电话",
       visitDeliverySub: "外卖支持 Uber Eats 与 DiDi 下单。",
       visitCallBtn: "致电餐厅",
       visitMapBtn: "Google 地图",
 
       modalSizeLabel: "份量与价格",
-      modalAllergenLabel: "过敏原提示",
+      modalAllergenLabel: "说明",
 
       footerRights: "韓國館 (Han Guuk Kwan) · Melbourne CBD",
       backToTop: "返回顶部"
@@ -212,815 +214,1123 @@ window.HGK_DATA = {
   },
 
   categories: [
-    { id: "all", ko: "전체 메뉴", en: "All Menu", zh: "全部菜品" },
-    { id: "noodles", ko: "면류", en: "Noodles", zh: "经典面食" },
-    { id: "rice", ko: "밥류", en: "Rice", zh: "炒饭盖饭" },
-    { id: "wok", ko: "중화 요리", en: "Wok Dishes", zh: "经典热菜" },
-    { id: "korean", ko: "전골 · 한식", en: "Hotpots & Korean", zh: "火锅与韩式" },
-    { id: "combos", ko: "반반 · 만두 · 세트", en: "Half & Sets", zh: "双拼 · 煎饺 · 套餐" },
-    { id: "drinks", ko: "주류 · 음료", en: "Drinks", zh: "酒水饮料" }
+    { id: "all", ko: "전체 메뉴", en: "All Menu", zh: "全部菜单" },
+    {
+      id: "entrees",
+      ko: "전채 · Entrees",
+      en: "Entrees",
+      zh: "前菜 · Entrees",
+      note: {
+        ko: "추가 토핑 (E6–E8, E12 등): 해물 추가 +$8 / 치즈 추가 +$5",
+        en: "Add-ons: Seafood +$8 / Cheese +$5",
+        zh: "可选加料：加海鲜 +$8 / 加芝士 +$5"
+      }
+    },
+    {
+      id: "noodles",
+      ko: "면류 · Noodles",
+      en: "Noodles",
+      zh: "面食 · Noodles",
+      note: {
+        ko: "면 추가 (Extra Noodle) +$5 · 공기밥 추가 (Steamed Rice) +$3",
+        en: "Extra Noodle +$5 · Steamed Rice +$3",
+        zh: "加面 +$5 · 白米饭 +$3"
+      }
+    },
+    {
+      id: "split",
+      ko: "반반 메뉴 · Split Bowls",
+      en: "Split Bowls (N13–N21)",
+      zh: "双拼碗 · Split Bowls",
+      note: {
+        ko: "아래 반반 메뉴(N13–N21)는 1인용 특수 반반 그릇에 제공됩니다.",
+        en: "These special combinations are served in a special split bowl, serving 1 person.",
+        zh: "以下双拼组合（N13–N21）均以单人专用双格碗盛装。"
+      }
+    },
+    { id: "rice", ko: "밥류 · Rice", en: "Rice", zh: "饭类 · Rice" },
+    { id: "dish", ko: "요리 · Dish", en: "Dish", zh: "经典大菜 · Dish" },
+    { id: "soup", ko: "탕 · 찌개 · Soup", en: "Soup", zh: "汤锅 · Soup" },
+    {
+      id: "set",
+      ko: "세트 메뉴 · Set Menu",
+      en: "Set Menu",
+      zh: "超值套餐 · Set Menu",
+      note: {
+        ko: "* 김치볶음밥 변경 시 +$3 (Add kimchi fried rice +$3)",
+        en: "* Add kimchi fried rice +$3",
+        zh: "* 升级泡菜炒饭 +$3"
+      }
+    },
+    { id: "chicken", ko: "치킨 · Chicken", en: "Chicken", zh: "韩式炸鸡 · Chicken" },
+    { id: "drinks", ko: "음료 · 주류 · Drinks", en: "Soft Drink & Drinks", zh: "饮品与酒水 · Drinks" }
   ],
 
-  extrasCatalog: {
-    noodleExtra: { id: "noodleExtra", price: 3.5, ko: "곱빼기 (면 추가)", en: "Large Noodle Upgrade", zh: "加面（大份）" },
-    friedEgg: { id: "friedEgg", price: 2.5, ko: "계란 후라이 추가", en: "Add Crispy Fried Egg", zh: "加荷包蛋" },
-    sauceSide: { id: "sauceSide", price: 0, ko: "소스 따로 (찍먹)", en: "Sauce on the Side", zh: "酱汁分装" },
-    steamedRice: { id: "steamedRice", price: 3.5, ko: "공기밥 추가", en: "Steamed Rice Bowl", zh: "加白米饭" },
-    extraSpicy: { id: "extraSpicy", price: 1.0, ko: "청양고추 매운맛 업", en: "Extra Spicy Kick", zh: "加辣（青阳椒）" }
-  },
-
   items: [
-    // ==================== NOODLES ====================
+    // ==================== ENTREES (E1–E12) ====================
     {
-      id: "jajangmyeon",
-      category: "noodles",
-      signature: true,
-      featuredPhoto: "./assets/images/dish-jajangmyeon.jpg",
-      spicy: 0,
-      vegOption: true,
-      sharing: false,
-      price: 18.5,
-      extras: ["noodleExtra", "friedEgg"],
-      allergens: { ko: "밀, 대두, 돼지고기 (채식 변경 가능)", en: "Wheat, Soy, Pork (Veg option available)", zh: "小麦、大豆、猪肉（可改素食）" },
-      subLabel: "짜장면 · 炸醬麵",
-      ko: {
-        name: "옛날 짜장면",
-        desc: "매일 아침 정성껏 볶아낸 고소한 춘장 소스에 큼직한 돼지고기와 달큰한 양파를 듬뿍 얹은 한국관의 기본 대표 메뉴."
-      },
-      en: {
-        name: "Classic Jajangmyeon",
-        desc: "Springy house wheat noodles generously draped in slow-roasted chunjang black bean sauce with diced pork, sweet onion, and crisp cucumber."
-      },
-      zh: {
-        name: "经典韩式炸酱面",
-        desc: "劲道面条淋上每日慢火炒香的黑豆春酱，配鲜嫩猪肉丁、甘甜洋葱与清爽黄瓜丝。"
-      }
-    },
-    {
-      id: "gan-jajang",
-      category: "noodles",
-      signature: false,
-      spicy: 0,
-      vegOption: true,
-      sharing: false,
-      price: 21.0,
-      extras: ["noodleExtra", "friedEgg"],
-      allergens: { ko: "밀, 대두, 돼지고기", en: "Wheat, Soy, Pork", zh: "小麦、大豆、猪肉" },
-      subLabel: "간짜장 · 乾炸醬麵",
-      ko: {
-        name: "불향 간짜장",
-        desc: "물을 넣지 않고 주문 즉시 강한 화력으로 볶아내어 양파의 아삭함과 진한 춘장의 불맛이 살아있는 별미 짜장."
-      },
-      en: {
-        name: "Wok-Seared Gan-Jajang",
-        desc: "Freshly stir-fried to order without water or starch, served separately so every bite retains crisp caramelized onions and smoky wok aroma."
-      },
-      zh: {
-        name: "现炒干炸酱面",
-        desc: "不加水勾芡，下单现炒的浓郁春酱与清脆洋葱，酱面分装，锅气十足。"
-      }
-    },
-    {
-      id: "jjamppong",
-      category: "noodles",
-      signature: true,
-      featuredPhoto: "./assets/images/dish-jjamppong.jpg",
-      spicy: 2,
-      vegOption: false,
-      sharing: false,
-      price: 22.5,
-      extras: ["noodleExtra", "extraSpicy", "steamedRice"],
-      allergens: { ko: "밀, 갑각류(새우), 연체류(오징어·홍합), 대두", en: "Wheat, Crustaceans, Molluscs, Soy", zh: "小麦、甲壳类、贝类、大豆" },
-      subLabel: "해물 짬뽕 · 海鮮炒碼麵",
-      ko: {
-        name: "직화 해물 짬뽕",
-        desc: "싱싱한 왕새우, 홍합, 오징어와 배추를 고추기름에 센 불로 볶아내어 칼칼하고 깊은 국물 맛이 일품인 시그니처 짬뽕."
-      },
-      en: {
-        name: "Smoky Seafood Jjamppong",
-        desc: "Fiery crimson broth built over blazing woks with tiger prawns, black mussels, scored calamari, cabbage, and chewy noodles."
-      },
-      zh: {
-        name: "直火海鲜辣汤面",
-        desc: "猛火爆炒大虾、青口、鱿鱼与时蔬，注入鲜辣浓郁红油高汤，汤鲜味浓。"
-      }
-    },
-    {
-      id: "chadol-jjamppong",
-      category: "noodles",
-      signature: false,
-      spicy: 2,
-      vegOption: false,
-      sharing: false,
-      price: 24.5,
-      extras: ["noodleExtra", "extraSpicy", "steamedRice"],
-      allergens: { ko: "밀, 소고기, 대두", en: "Wheat, Beef, Soy", zh: "小麦、牛肉、大豆" },
-      subLabel: "차돌 짬뽕 · 肥牛炒碼麵",
-      ko: {
-        name: "고소한 차돌 짬뽕",
-        desc: "고소하게 구워낸 소고기 차돌박이와 아삭한 숙주, 진한 불향 육수가 어우러져 묵직한 풍미를 자랑하는 프리미엄 짬뽕."
-      },
-      en: {
-        name: "Beef Brisket Jjamppong",
-        desc: "Rich spicy broth enriched with wok-seared thin beef brisket slices, crunchy bean sprouts, and smoky chili oil."
-      },
-      zh: {
-        name: "香辣肥牛炒码面",
-        desc: "猛火炙香的肥牛片与爽脆豆芽融入醇厚香辣汤底，肉香浓郁。"
-      }
-    },
-    {
-      id: "baek-jjamppong",
-      category: "noodles",
+      id: "e1",
+      code: "E1",
+      category: "entrees",
       signature: false,
       spicy: 0,
       vegOption: false,
       sharing: false,
-      price: 22.5,
-      extras: ["noodleExtra"],
-      allergens: { ko: "밀, 갑각류, 연체류", en: "Wheat, Shellfish", zh: "小麦、海鲜" },
-      subLabel: "백짬뽕 · 清湯海鮮麵",
-      ko: {
-        name: "맑은 해물 백짬뽕",
-        desc: "고춧가루 없이 신선한 해산물과 채소만으로 시원하고 담백하게 끓여낸 하얀 짬뽕. 매운 음식을 못 드시는 분께 추천합니다."
-      },
-      en: {
-        name: "White Seafood Jjamppong",
-        desc: "A clean, comforting non-spicy savoury broth brimming with prawns, calamari, mussels, and tender wok-tossed vegetables."
-      },
-      zh: {
-        name: "清汤海鲜白炒码面",
-        desc: "不加辣椒粉，以鲜虾、鱿鱼、贝类与蔬菜熬出清甜鲜美高汤，老少皆宜。"
-      }
+      price: 12,
+      subLabel: "군만두 - 10 pcs · 煎餃",
+      ko: { name: "군만두 (10 pcs)", desc: "노릇하고 바삭하게 구워낸 만두 10개." },
+      en: { name: "Pan-Fried Dumplings (10 pcs)", desc: "Pan-fried dumpling (10 pcs)." },
+      zh: { name: "黄金煎饺 (10只)", desc: "外皮酥脆的韩式煎饺 10 只。" },
+      allergens: { ko: "밀, 돼지고기, 대두", en: "Wheat, Pork, Soy", zh: "小麦、猪肉、大豆" }
     },
     {
-      id: "jaengban-jajang",
-      category: "noodles",
+      id: "e2",
+      code: "E2",
+      category: "entrees",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      price: 20,
+      subLabel: "해물파전 · 海鮮蔥餅",
+      ko: { name: "해물파전", desc: "신선한 해물과 쪽파를 듬뿍 넣어 바삭하게 부쳐낸 전." },
+      en: { name: "Seafood & Green Onion Pancake", desc: "Seafood and green onion pancake." },
+      zh: { name: "海鲜葱饼", desc: "满满海鲜与香葱煎至金黄酥脆。" },
+      allergens: { ko: "밀, 계란, 해산물", en: "Wheat, Egg, Seafood", zh: "小麦、鸡蛋、海鲜" }
+    },
+    {
+      id: "e3",
+      code: "E3",
+      category: "entrees",
       signature: false,
       spicy: 1,
       vegOption: false,
       sharing: true,
-      price: 38.0,
-      extras: ["friedEgg"],
-      allergens: { ko: "밀, 갑각류, 연체류, 대두", en: "Wheat, Shellfish, Soy", zh: "小麦、海鲜、大豆" },
-      subLabel: "해물 쟁반짜장 (2인) · 海鮮鐵盤炸醬麵",
-      ko: {
-        name: "해물 쟁반짜장 (2인분)",
-        desc: "새우, 오징어, 각종 채소와 면을 진한 춘장 소스에 함께 볶아 큼직한 쟁반에 담아내는 살짝 매콤한 2인 공유 메뉴."
-      },
-      en: {
-        name: "Seafood Jaengban Jajang (For 2)",
-        desc: "Generous sharing platter of noodles stir-fried directly with prawns, calamari, crisp vegetables, roasted black bean sauce, and a gentle chili kick."
-      },
-      zh: {
-        name: "海鲜铁盘炒炸酱面（2人份）",
-        desc: "鲜虾、鱿鱼与劲道面条同入锅中与春酱大火翻炒，微辣咸香，适合双人分享。"
-      }
+      price: 20,
+      subLabel: "김치전 · 泡菜煎餅",
+      ko: { name: "김치전", desc: "잘 익은 김치를 송송 썰어 바삭하게 부쳐낸 김치전." },
+      en: { name: "Kimchi Pancake", desc: "Kimchi pancake." },
+      zh: { name: "韩式泡菜煎饼", desc: "酸爽开胃的香脆韩式泡菜煎饼。" },
+      allergens: { ko: "밀, 김치", en: "Wheat, Kimchi", zh: "小麦、泡菜" }
+    },
+    {
+      id: "e4",
+      code: "E4",
+      category: "entrees",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: true,
+      price: 20,
+      subLabel: "호박전 · 西葫蘆煎餅",
+      ko: { name: "호박전", desc: "담백하고 부드러운 애호박을 노릇하게 부쳐낸 전." },
+      en: { name: "Zucchini Pancake", desc: "Zucchini pancake." },
+      zh: { name: "香煎西葫芦饼", desc: "清甜软嫩的韩式西葫芦煎饼。" },
+      allergens: { ko: "밀, 계란", en: "Wheat, Egg", zh: "小麦、鸡蛋" }
+    },
+    {
+      id: "e5",
+      code: "E5",
+      category: "entrees",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: true,
+      price: 20,
+      subLabel: "감자전 · 馬鈴薯煎餅",
+      ko: { name: "감자전", desc: "겉은 바삭하고 속은 쫀득하게 구워낸 고소한 감자전." },
+      en: { name: "Potato Pancake", desc: "Potato pancake." },
+      zh: { name: "韩式土豆煎饼", desc: "外酥里糯的焦香土豆饼。" },
+      allergens: { ko: "밀(소량)", en: "May contain traces of wheat", zh: "可能含微量小麦" }
+    },
+    {
+      id: "e6",
+      code: "E6",
+      category: "entrees",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 23,
+      subLabel: "떡볶이 · 辣炒年糕",
+      ko: { name: "떡볶이", desc: "매콤달콤한 떡볶이에 군만두 2개와 파마산 치즈를 올린 인기 메뉴." },
+      en: { name: "Tteokbokki", desc: "Stir-fried rice cake with dumpling 2pcs and Parmesan cheese." },
+      zh: { name: "芝士辣炒年糕", desc: "韩式辣炒年糕配 2 只煎饺与帕玛森芝士。" },
+      allergens: { ko: "밀, 유제품(치즈), 대두", en: "Wheat, Dairy, Soy", zh: "小麦、乳制品、大豆" }
+    },
+    {
+      id: "e7",
+      code: "E7",
+      category: "entrees",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 26,
+      subLabel: "라볶이 · 拉麵炒年糕",
+      ko: { name: "라볶이", desc: "쫄깃한 라면 사리와 군만두 3개, 파마산 치즈를 더한 푸짐한 라볶이." },
+      en: { name: "Rabokki", desc: "Stir-fried rice cake with dumpling 3pcs, noodles and Parmesan cheese." },
+      zh: { name: "拉面炒年糕", desc: "辣炒年糕搭配拉面、3 只煎饺与帕玛森芝士。" },
+      allergens: { ko: "밀, 유제품(치즈), 대두", en: "Wheat, Dairy, Soy", zh: "小麦、乳制品、大豆" }
+    },
+    {
+      id: "e8",
+      code: "E8",
+      category: "entrees",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 35,
+      subLabel: "떡볶이 & 콘치즈 & 치킨 · 年糕玉米芝士炸雞",
+      ko: { name: "떡볶이 & 콘치즈 & 치킨", desc: "매콤한 떡볶이, 고소한 콘치즈, 바삭한 순살 치킨 5조각을 한 번에!" },
+      en: { name: "Tteokbokki, Corn Cheese & Chicken", desc: "Stir-fried rice cake with corn cheese and boneless chicken - 5pcs." },
+      zh: { name: "年糕 & 芝士玉米 & 无骨炸鸡", desc: "辣炒年糕、香甜玉米芝士与 5 块无骨炸鸡人气拼盘。" },
+      allergens: { ko: "밀, 유제품(치즈), 닭고기, 대두", en: "Wheat, Dairy, Chicken, Soy", zh: "小麦、乳制品、鸡肉、大豆" }
+    },
+    {
+      id: "e9",
+      code: "E9",
+      category: "entrees",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 12,
+      subLabel: "타코야끼 - 10 pcs · 章魚燒",
+      ko: { name: "타코야끼 (10 pcs)", desc: "겉바속촉으로 튀겨낸 문어 타코야끼 10개." },
+      en: { name: "Takoyaki (10 pcs)", desc: "Deep fried octopus balls (10 pcs)." },
+      zh: { name: "酥炸章鱼小丸子 (10颗)", desc: "外酥里嫩的香炸章鱼烧 10 颗。" },
+      allergens: { ko: "밀, 연체류(문어), 계란", en: "Wheat, Octopus, Egg", zh: "小麦、章鱼、鸡蛋" }
+    },
+    {
+      id: "e10",
+      code: "E10",
+      category: "entrees",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 12,
+      subLabel: "치즈볼 - 10 pcs · 芝士球",
+      ko: { name: "치즈볼 (10 pcs)", desc: "고소한 감자와 치즈가 들어간 바삭한 치즈볼 10개." },
+      en: { name: "Cheese Balls (10 pcs)", desc: "Potato with cheese (10 pcs)." },
+      zh: { name: "土豆芝士球 (10颗)", desc: "外脆内软的香浓土豆芝士球 10 颗。" },
+      allergens: { ko: "유제품(치즈), 밀", en: "Dairy, Wheat", zh: "乳制品、小麦" }
+    },
+    {
+      id: "e11",
+      code: "E11",
+      category: "entrees",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: true,
+      price: 25,
+      subLabel: "잡채 · 韓式炒冬粉",
+      ko: { name: "잡채", desc: "탱글한 당면과 신선한 야채를 고소하게 볶아낸 정통 잡채." },
+      en: { name: "Japchae", desc: "Stir-fried glass noodles with veg." },
+      zh: { name: "韩式杂菜炒粉条", desc: "红薯粉条与时蔬香炒，芝麻油香扑鼻。" },
+      allergens: { ko: "대두, 참깨", en: "Soy, Sesame", zh: "大豆、芝麻" }
+    },
+    {
+      id: "e12",
+      code: "E12",
+      category: "entrees",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 25,
+      subLabel: "해물 우동 볶음 · 辣炒海鮮烏冬",
+      ko: { name: "해물 우동 볶음", desc: "각종 해산물과 야채, 쫄깃한 우동 면을 매콤한 특제 소스에 볶아낸 요리. (해물 추가 +$8 / 치즈 추가 +$5)" },
+      en: { name: "Spicy Seafood Udon Stir-Fry", desc: "Stir-fried seafood mix, veg and udon with spicy sauce. (Add: seafood +$8 / cheese +$5)" },
+      zh: { name: "香辣海鲜炒乌冬", desc: "什锦海鲜、时蔬与劲道乌冬面辣炒入味。（加海鲜 +$8 / 加芝士 +$5）" },
+      allergens: { ko: "밀, 해산물, 대두", en: "Wheat, Seafood, Soy", zh: "小麦、海鲜、大豆" }
     },
 
-    // ==================== RICE ====================
+    // ==================== NOODLES (N1–N12) ====================
     {
-      id: "bokkeumbap",
+      id: "n1",
+      code: "N1",
+      category: "noodles",
+      signature: true,
+      featuredPhoto: "./assets/images/dish-jajangmyeon.jpg",
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 20,
+      subLabel: "짜장면 · 韓式炸醬麵",
+      ko: { name: "짜장면", desc: "깊고 구수한 춘장 소스를 듬뿍 얹은 한국관의 기본 대표 짜장면." },
+      en: { name: "Jajangmyeon", desc: "Noodles in black bean sauce." },
+      zh: { name: "韩式炸酱面", desc: "经典黑豆春酱炸酱面，醇厚顺滑。" },
+      allergens: { ko: "밀, 대두, 돼지고기", en: "Wheat, Soy, Pork", zh: "小麦、大豆、猪肉" }
+    },
+    {
+      id: "n2",
+      code: "N2",
+      category: "noodles",
+      signature: true,
+      featuredPhoto: "./assets/images/dish-jjamppong.jpg",
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 22,
+      subLabel: "짬뽕 · 海鮮辣湯麵",
+      ko: { name: "짬뽕", desc: "신선한 해산물과 채소를 센 불로 볶아 칼칼하고 시원하게 끓여낸 해물 짬뽕." },
+      en: { name: "Jjamppong", desc: "Spicy seafood noodle soup." },
+      zh: { name: "海鲜炒码面（辣汤面）", desc: "鲜辣浓郁的经典韩式海鲜辣汤面。" },
+      allergens: { ko: "밀, 해산물, 대두", en: "Wheat, Seafood, Soy", zh: "小麦、海鲜、大豆" }
+    },
+    {
+      id: "n3",
+      code: "N3",
+      category: "noodles",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 23,
+      subLabel: "간짜장 · 乾炸醬麵",
+      ko: { name: "간짜장", desc: "돼지고기와 양파를 센 불에 바로 볶아 진한 풍미가 살아있는 간짜장." },
+      en: { name: "Gan-Jajang (Pork)", desc: "Noodles in thick black bean sauce with pork." },
+      zh: { name: "猪肉干炒炸酱面", desc: "现炒浓厚黑豆春酱与猪肉洋葱，锅气十足。" },
+      allergens: { ko: "밀, 대두, 돼지고기", en: "Wheat, Soy, Pork", zh: "小麦、大豆、猪肉" }
+    },
+    {
+      id: "n4",
+      code: "N4",
+      category: "noodles",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 23,
+      subLabel: "한국 짜장 · 韓國微辣炸醬麵",
+      ko: { name: "한국 짜장", desc: "은은하게 매콤한 감칠맛을 더한 한국식 특제 짜장면." },
+      en: { name: "Korea Jajang", desc: "Korean black bean noodles (spicy)." },
+      zh: { name: "韩式香辣炸酱面", desc: "微辣提鲜的韩式风味炸酱面。" },
+      allergens: { ko: "밀, 대두, 돼지고기", en: "Wheat, Soy, Pork", zh: "小麦、大豆、猪肉" }
+    },
+    {
+      id: "n5",
+      code: "N5",
+      category: "noodles",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 25,
+      subLabel: "사천 간짜장 · 四川鮮蝦乾炸醬麵",
+      ko: { name: "사천 간짜장", desc: "통통한 새우와 매콤한 사천식 소스로 볶아낸 진한 간짜장." },
+      en: { name: "Sacheon Gan-Jajang", desc: "Sichuan noodles in thick black bean sauce with shrimp." },
+      zh: { name: "四川风味鲜虾干炸酱面", desc: "香辣四川风味黑豆酱配鲜虾现炒。" },
+      allergens: { ko: "밀, 갑각류(새우), 대두", en: "Wheat, Shrimp, Soy", zh: "小麦、虾、大豆" }
+    },
+    {
+      id: "n6",
+      code: "N6",
+      category: "noodles",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 25,
+      subLabel: "삼선 간짜장 · 三鮮乾炸醬麵",
+      ko: { name: "삼선 간짜장", desc: "각종 신선한 해산물을 듬뿍 넣어 볶아낸 프리미엄 간짜장." },
+      en: { name: "Samseon Gan-Jajang", desc: "Noodles with seafood in thick black bean sauce." },
+      zh: { name: "三鲜干炒炸酱面", desc: "多种海鲜现炒浓郁黑豆炸酱，鲜香满口。" },
+      allergens: { ko: "밀, 해산물, 대두", en: "Wheat, Seafood, Soy", zh: "小麦、海鲜、大豆" }
+    },
+    {
+      id: "n7",
+      code: "N7",
+      category: "noodles",
+      signature: false,
+      spicy: 2,
+      vegOption: false,
+      sharing: false,
+      price: 25,
+      subLabel: "매운고추짬뽕 · 勁辣辣椒炒碼麵",
+      ko: { name: "매운고추짬뽕", desc: "청양고추의 화끈하고 알싸한 매운맛이 살아있는 얼큰한 해물 짬뽕." },
+      en: { name: "Maeungochu Jjamppong", desc: "Spicy seafood noodle soup with chili peppers." },
+      zh: { name: "特辣青阳椒海鲜炒码面", desc: "加入劲辣辣椒大火煮制，鲜辣过瘾。" },
+      allergens: { ko: "밀, 해산물, 대두", en: "Wheat, Seafood, Soy", zh: "小麦、海鲜、大豆" }
+    },
+    {
+      id: "n8",
+      code: "N8",
+      category: "noodles",
+      signature: true,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 25,
+      subLabel: "삼선 짬뽕 · 三鮮海鮮炒碼麵",
+      ko: { name: "삼선 짬뽕", desc: "해산물을 더욱 푸짐하게 넣어 깊고 시원한 국물 맛을 낸 인기 짬뽕." },
+      en: { name: "Samseon Jjamppong", desc: "Spicy seafood noodle soup with extra seafood." },
+      zh: { name: "三鲜加料海鲜炒码面", desc: "加倍海鲜份量，汤底更加鲜美浓郁。" },
+      allergens: { ko: "밀, 해산물, 대두", en: "Wheat, Seafood, Soy", zh: "小麦、海鲜、大豆" }
+    },
+    {
+      id: "n9",
+      code: "N9",
+      category: "noodles",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 25,
+      subLabel: "삼선 울면 · 三鮮溫麵",
+      ko: { name: "삼선 울면", desc: "맵지 않고 걸쭉하며 부드러운 해산물 육수로 끓여낸 담백한 삼선 울면." },
+      en: { name: "Samseon Ulmyeon", desc: "Noodles with seafood in thick broth." },
+      zh: { name: "三鲜清汤打卤面（温面）", desc: "不辣的浓稠鲜美海鲜高汤面，温润顺口。" },
+      allergens: { ko: "밀, 해산물, 계란", en: "Wheat, Seafood, Egg", zh: "小麦、海鲜、鸡蛋" }
+    },
+    {
+      id: "n10",
+      code: "N10",
+      category: "noodles",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 22,
+      subLabel: "간짜장 (양파 · 감자) · 洋蔥土豆乾炸醬麵",
+      ko: { name: "간짜장 (양파 · 감자)", desc: "고기 없이 달큰한 양파와 포슬한 감자를 듬뿍 넣어 볶아낸 진한 간짜장." },
+      en: { name: "Gan-Jajang (Onion & Potato)", desc: "Noodles in thick black bean sauce with onion and potato." },
+      zh: { name: "洋葱土豆干炸酱面（素）", desc: "甘甜洋葱与软糯土豆现炒浓厚黑豆春酱。" },
+      allergens: { ko: "밀, 대두", en: "Wheat, Soy", zh: "小麦、大豆" }
+    },
+    {
+      id: "n11",
+      code: "N11",
+      category: "noodles",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 24,
+      subLabel: "쇠고기 간짜장 · 牛肉乾炸醬麵",
+      ko: { name: "쇠고기 간짜장", desc: "부드러운 소고기를 넣어 깊은 고기 풍미를 살린 쇠고기 간짜장." },
+      en: { name: "Beef Gan-Jajang", desc: "Noodles in thick black bean sauce with beef." },
+      zh: { name: "牛肉干炒炸酱面", desc: "嫩滑牛肉与浓郁黑豆春酱猛火现炒。" },
+      allergens: { ko: "밀, 대두, 소고기", en: "Wheat, Soy, Beef", zh: "小麦、大豆、牛肉" }
+    },
+    {
+      id: "n12",
+      code: "N12",
+      category: "noodles",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      price: 45,
+      subLabel: "쟁반짜장 · 鐵盤炒炸醬麵",
+      ko: { name: "쟁반짜장 (돼지고기 · 야채)", desc: "돼지고기와 각종 채소, 면을 춘장 소스에 함께 볶아 쟁반에 푸짐하게 내는 메뉴. (해물 쟁반짜장 별도 문의)" },
+      en: { name: "Jaengban Jajang", desc: "Black bean sauce with pork and veg, stir-fried platter style." },
+      zh: { name: "铁盘炒炸酱面（猪肉时蔬）", desc: "猪肉、时蔬与劲道面条同入锅猛火翻炒，适合分享。" },
+      allergens: { ko: "밀, 대두, 돼지고기", en: "Wheat, Soy, Pork", zh: "小麦、大豆、猪肉" }
+    },
+
+    // ==================== SPLIT BOWLS (N13–N21) ====================
+    {
+      id: "n13",
+      code: "N13",
+      category: "split",
+      signature: true,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 32,
+      subLabel: "짬짜면 · 炒碼炸醬雙拼麵",
+      ko: { name: "짬짜면", desc: "얼큰한 해물 짬뽕과 진한 짜장면을 1인용 반반 그릇에 함께 즐기는 클래식 조합." },
+      en: { name: "Jjam-Jja-Myeon", desc: "Traditional Korean Chinese spicy seafood noodles and black bean noodles." },
+      zh: { name: "双拼面（海鲜辣汤面 + 炸酱面）", desc: "单人双格碗，一次品尝海鲜炒码面与经典炸酱面。" },
+      allergens: { ko: "밀, 해산물, 돼지고기, 대두", en: "Wheat, Seafood, Pork, Soy", zh: "小麦、海鲜、猪肉、大豆" }
+    },
+    {
+      id: "n14",
+      code: "N14",
+      category: "split",
+      signature: true,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 30,
+      subLabel: "탕짜면 · 糖醋肉炸醬雙拼",
+      ko: { name: "탕짜면", desc: "바삭한 등심 탕수육과 짜장면을 한 그릇에 담은 가장 인기 많은 1인 반반 메뉴." },
+      en: { name: "Tang-Jja-Myeon", desc: "Sweet and sour pork and traditional Korean Chinese black bean noodles." },
+      zh: { name: "糖醋肉 + 炸酱面双拼", desc: "酥脆里脊糖醋肉配经典炸酱面，超高人气单人餐。" },
+      allergens: { ko: "밀, 돼지고기, 계란, 대두", en: "Wheat, Pork, Egg, Soy", zh: "小麦、猪肉、鸡蛋、大豆" }
+    },
+    {
+      id: "n15",
+      code: "N15",
+      category: "split",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 32,
+      subLabel: "탕짬면 · 糖醋肉炒碼雙拼",
+      ko: { name: "탕짬면", desc: "바삭한 등심 탕수육과 얼큰한 해물 짬뽕의 환상적인 1인 반반 그릇." },
+      en: { name: "Tang-Jjam-Myeon", desc: "Sweet and sour pork and traditional Korean Chinese spicy seafood noodles." },
+      zh: { name: "糖醋肉 + 海鲜辣汤面双拼", desc: "酥脆里脊糖醋肉搭配鲜辣海鲜炒码面。" },
+      allergens: { ko: "밀, 돼지고기, 해산물, 계란, 대두", en: "Wheat, Pork, Seafood, Egg, Soy", zh: "小麦、猪肉、海鲜、鸡蛋、大豆" }
+    },
+    {
+      id: "n16",
+      code: "N16",
+      category: "split",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 30,
+      subLabel: "깐짜면 · 乾烹雞炸醬雙拼",
+      ko: { name: "깐짜면", desc: "매콤달콤한 깐풍기와 진한 짜장면을 함께 즐기는 1인 반반 메뉴." },
+      en: { name: "Kkan-Jja-Myeon", desc: "Fried Korean sweet and spicy chicken and traditional Chinese black bean noodles." },
+      zh: { name: "干烹鸡 + 炸酱面双拼", desc: "酸甜香辣干烹鸡配招牌黑豆炸酱面。" },
+      allergens: { ko: "밀, 닭고기, 돼지고기, 대두", en: "Wheat, Chicken, Pork, Soy", zh: "小麦、鸡肉、猪肉、大豆" }
+    },
+    {
+      id: "n17",
+      code: "N17",
+      category: "split",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 32,
+      subLabel: "깐짬면 · 乾烹雞炒碼雙拼",
+      ko: { name: "깐짬면", desc: "바삭한 깐풍기와 얼큰한 해물 짬뽕을 한 번에 즐기는 1인 반반 그릇." },
+      en: { name: "Kkan-Jjam-Myeon", desc: "Fried Korean sweet and spicy chicken and traditional Korean Chinese spicy seafood noodles." },
+      zh: { name: "干烹鸡 + 海鲜辣汤面双拼", desc: "香辣干烹鸡搭配热辣海鲜炒码面。" },
+      allergens: { ko: "밀, 닭고기, 해산물, 대두", en: "Wheat, Chicken, Seafood, Soy", zh: "小麦、鸡肉、海鲜、大豆" }
+    },
+    {
+      id: "n18",
+      code: "N18",
+      category: "split",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 25,
+      subLabel: "볶짜면 · 炒飯炸醬雙拼",
+      ko: { name: "볶짜면", desc: "고슬고슬한 볶음밥과 짜장면을 한 그릇에 담은 든든한 1인 반반 메뉴." },
+      en: { name: "Bokk-Jja-Myeon", desc: "Combination fried rice and traditional Korean Chinese black bean noodles." },
+      zh: { name: "炒饭 + 炸酱面双拼", desc: "香喷喷蛋炒饭与经典黑豆炸酱面一碗同享。" },
+      allergens: { ko: "밀, 계란, 돼지고기, 대두", en: "Wheat, Egg, Pork, Soy", zh: "小麦、鸡蛋、猪肉、大豆" }
+    },
+    {
+      id: "n19",
+      code: "N19",
+      category: "split",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 30,
+      subLabel: "볶짬면 · 炒飯炒碼雙拼",
+      ko: { name: "볶짬면", desc: "고소한 볶음밥과 칼칼한 해물 짬뽕을 함께 즐기는 1인 반반 그릇." },
+      en: { name: "Bokk-Jjam-Myeon", desc: "Combination fried rice and traditional Korean Chinese spicy seafood noodles." },
+      zh: { name: "炒饭 + 海鲜辣汤面双拼", desc: "猛火炒饭配鲜辣海鲜炒码面。" },
+      allergens: { ko: "밀, 계란, 해산물, 대두", en: "Wheat, Egg, Seafood, Soy", zh: "小麦、鸡蛋、海鲜、大豆" }
+    },
+    {
+      id: "n20",
+      code: "N20",
+      category: "split",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: false,
+      price: 28,
+      subLabel: "탕볶밥 · 糖醋肉炒飯雙拼",
+      ko: { name: "탕볶밥", desc: "바삭한 탕수육과 고슬고슬한 볶음밥의 알찬 1인 반반 메뉴." },
+      en: { name: "Tang-Bokkbap", desc: "Sweet and sour pork and combination fried rice." },
+      zh: { name: "糖醋肉 + 炒饭双拼", desc: "外酥里嫩糖醋肉搭配香气十足蛋炒饭。" },
+      allergens: { ko: "밀, 돼지고기, 계란, 대두", en: "Wheat, Pork, Egg, Soy", zh: "小麦、猪肉、鸡蛋、大豆" }
+    },
+    {
+      id: "n21",
+      code: "N21",
+      category: "split",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 28,
+      subLabel: "깐볶밥 · 乾烹雞炒飯雙拼",
+      ko: { name: "깐볶밥", desc: "매콤달콤한 깐풍기와 볶음밥을 한 그릇에 즐기는 1인 반반 메뉴." },
+      en: { name: "Kkan-Bokkbap", desc: "Fried Korean sweet and spicy chicken and combination fried rice." },
+      zh: { name: "干烹鸡 + 炒饭双拼", desc: "酸甜香辣干烹鸡搭配中式蛋炒饭。" },
+      allergens: { ko: "밀, 닭고기, 계란, 대두", en: "Wheat, Chicken, Egg, Soy", zh: "小麦、鸡肉、鸡蛋、大豆" }
+    },
+
+    // ==================== RICE (R1–R4) ====================
+    {
+      id: "r1",
+      code: "R1",
       category: "rice",
       signature: false,
       spicy: 0,
       vegOption: true,
       sharing: false,
-      price: 20.0,
-      extras: ["friedEgg"],
-      allergens: { ko: "계란, 대두, 밀 (짜장소스)", en: "Egg, Soy, Wheat", zh: "鸡蛋、大豆、小麦" },
-      subLabel: "중화 볶음밥 · 蛋炒飯",
-      ko: {
-        name: "황금 중화 볶음밥",
-        desc: "고슬고슬하게 볶아낸 파기름 계란 볶음밥에 진한 짜장 소스와 따뜻한 짬뽕 국물을 곁들여내는 정통 한 그릇."
-      },
-      en: {
-        name: "Golden Wok Fried Rice",
-        desc: "Fluffy scallion-oil egg fried rice tossed over high flame, paired with glossy black bean sauce and a bowl of warm house soup."
-      },
-      zh: {
-        name: "中式黄金蛋炒饭",
-        desc: "葱油猛火炒出粒粒分明的蛋炒饭，搭配特制炸酱与热汤，经典饱腹。"
-      }
+      price: 20,
+      subLabel: "볶음밥 · 蛋炒飯",
+      ko: { name: "볶음밥", desc: "신선한 야채와 계란으로 고슬고슬하게 볶아낸 중화 볶음밥." },
+      en: { name: "Fried Rice", desc: "Fried rice with veg and egg." },
+      zh: { name: "蔬菜蛋炒饭", desc: "时蔬与鸡蛋猛火炒制的经典中式炒饭。" },
+      allergens: { ko: "계란, 대두", en: "Egg, Soy", zh: "鸡蛋、大豆" }
     },
     {
-      id: "shrimp-fried-rice",
+      id: "r2",
+      code: "R2",
+      category: "rice",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: false,
+      price: 20,
+      subLabel: "김치 볶음밥 · 泡菜炒飯",
+      ko: { name: "김치 볶음밥", desc: "잘 익은 김치와 계란, 고소한 파마산 치즈가 어우러진 김치 볶음밥." },
+      en: { name: "Kimchi Fried Rice", desc: "Kimchi, egg with Parmesan cheese." },
+      zh: { name: "芝士泡菜炒饭", desc: "酸辣泡菜配煎蛋与香浓帕玛森芝士。" },
+      allergens: { ko: "계란, 유제품(치즈), 김치", en: "Egg, Dairy, Kimchi", zh: "鸡蛋、乳制品、泡菜" }
+    },
+    {
+      id: "r3",
+      code: "R3",
       category: "rice",
       signature: false,
       spicy: 0,
       vegOption: false,
       sharing: false,
-      price: 22.5,
-      extras: ["friedEgg"],
-      allergens: { ko: "갑각류(새우), 계란, 대두", en: "Prawns, Egg, Soy", zh: "虾、鸡蛋、大豆" },
-      subLabel: "새우 볶음밥 · 鮮蝦炒飯",
-      ko: {
-        name: "통새우 볶음밥",
-        desc: "탱글한 통새우와 고소한 계란을 센 불로 볶아내어 짜장 소스·국물과 함께 즐기는 인기 식사 메뉴."
-      },
-      en: {
-        name: "King Prawn Fried Rice",
-        desc: "Plump king prawns and golden egg wok-fried with fragrant spring onions, accompanied by black bean sauce and soup."
-      },
-      zh: {
-        name: "鲜虾蛋炒饭",
-        desc: "弹牙大虾与鸡蛋大火快炒，配浓郁黑豆炸酱与清汤。"
-      }
+      price: 25,
+      subLabel: "돌솥 비빔밥 · 石鍋拌飯",
+      ko: { name: "돌솥 비빔밥", desc: "따끈한 돌솥에 소고기, 나물 야채, 계란을 올리고 된장국을 곁들여낸 비빔밥." },
+      en: { name: "Dolsot Bibimbap", desc: "Mixed veg with beef and egg on stone rice served with miso soup." },
+      zh: { name: "韩式牛肉石锅拌饭", desc: "滋滋作响的石锅牛肉时蔬鸡蛋拌饭，附味噌汤。" },
+      allergens: { ko: "소고기, 계란, 대두, 참깨", en: "Beef, Egg, Soy, Sesame", zh: "牛肉、鸡蛋、大豆、芝麻" }
     },
     {
-      id: "japchaebap",
+      id: "r4",
+      code: "R4",
       category: "rice",
       signature: false,
-      spicy: 0,
-      vegOption: true,
-      sharing: false,
-      price: 22.0,
-      extras: ["friedEgg"],
-      allergens: { ko: "대두, 참깨, 밀", en: "Soy, Sesame, Wheat", zh: "大豆、芝麻、小麦" },
-      subLabel: "잡채밥 · 雜菜蓋飯",
-      ko: {
-        name: "불향 잡채밥",
-        desc: "고추기름에 볶은 탱글한 당면과 돼지고기, 목이버섯, 부추를 따끈한 밥 위에 올리고 짜장 소스를 곁들인 별미."
-      },
-      en: {
-        name: "Wok-Tossed Japchae Rice",
-        desc: "Chewy sweet-potato glass noodles stir-fried with pork, wood ear mushrooms, chives, and aromatics over steamed rice with soup."
-      },
-      zh: {
-        name: "中式杂菜盖饭",
-        desc: "红薯粉条与肉丝、木耳、韭菜大火翻炒盖于热饭之上，配清汤与炸酱。"
-      }
-    },
-    {
-      id: "mapo-tofu-rice",
-      category: "rice",
-      signature: false,
-      spicy: 2,
-      vegOption: true,
-      sharing: false,
-      price: 21.5,
-      extras: ["friedEgg", "extraSpicy"],
-      allergens: { ko: "대두, 밀, 돼지고기 (채식 가능)", en: "Soy, Wheat, Pork (Veg option)", zh: "大豆、小麦、猪肉（可素）" },
-      subLabel: "마파두부밥 · 麻婆豆腐蓋飯",
-      ko: {
-        name: "사천 마파두부밥",
-        desc: "부드러운 연두부에 매콤하고 감칠맛 나는 두반장 소스와 다진 고기를 볶아 밥과 함께 즐기는 든든한 덮밥."
-      },
-      en: {
-        name: "Mapo Tofu Rice Bowl",
-        desc: "Silky tofu braised in a savoury, gently spicy minced-pork and fermented chili bean sauce over steamed jasmine rice."
-      },
-      zh: {
-        name: "麻婆豆腐盖饭",
-        desc: "嫩滑豆腐裹满香辣咸鲜的肉末豆瓣酱汁，浇在热米饭上格外下饭。"
-      }
-    },
-    {
-      id: "jjamppong-bap",
-      category: "rice",
-      signature: false,
-      spicy: 2,
+      spicy: 1,
       vegOption: false,
       sharing: false,
-      price: 22.5,
-      extras: ["extraSpicy"],
-      allergens: { ko: "갑각류, 연체류, 대두", en: "Shellfish, Soy", zh: "海鲜、大豆" },
-      subLabel: "짬뽕밥 · 炒碼湯飯",
-      ko: {
-        name: "얼큰 해물 짬뽕밥",
-        desc: "면 대신 따끈한 공기밥과 당면을 곁들여 진한 해물 짬뽕 국물을 끝까지 시원하게 즐기는 해장 추천 메뉴."
-      },
-      en: {
-        name: "Seafood Jjamppong Soup & Rice",
-        desc: "Our smoky spicy seafood broth studded with prawns, mussels, calamari, and glass noodles, served with steamed rice."
-      },
-      zh: {
-        name: "海鲜炒码汤饭",
-        desc: "浓郁鲜辣海鲜炒码汤搭配爽滑粉条与热白米饭，暖胃解腻。"
-      }
+      price: 23,
+      subLabel: "짬뽕밥 · 海鮮炒碼湯飯",
+      ko: { name: "짬뽕밥", desc: "칼칼하고 시원한 해물 짬뽕 국물에 따끈한 공기밥을 함께 즐기는 메뉴." },
+      en: { name: "Jjamppongbap", desc: "Spicy seafood soup with rice." },
+      zh: { name: "海鲜炒码汤饭", desc: "浓郁香辣海鲜炒码汤配热腾腾白米饭。" },
+      allergens: { ko: "해산물, 대두", en: "Seafood, Soy", zh: "海鲜、大豆" }
     },
 
-    // ==================== SIGNATURE WOK DISHES ====================
+    // ==================== DISH (D1–D8) ====================
     {
-      id: "tangsuyuk",
-      category: "wok",
+      id: "d1",
+      code: "D1",
+      category: "dish",
       signature: true,
       featuredPhoto: "./assets/images/dish-tangsuyuk.jpg",
       spicy: 0,
       vegOption: false,
       sharing: true,
       sizes: [
-        { code: "S", labelKo: "소 (S)", labelEn: "Small", labelZh: "小份", price: 32.0 },
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 44.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 56.0 }
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 39 },
+        { code: "XL", labelKo: "특대 (XL · D8)", labelEn: "X-Large (XL · D8)", labelZh: "超大份 (XL · D8)", price: 65 }
       ],
-      extras: ["sauceSide"],
-      allergens: { ko: "밀, 돼지고기, 계란", en: "Wheat, Pork, Egg", zh: "小麦、猪肉、鸡蛋" },
-      subLabel: "등심 탕수육 · 里脊糖醋肉",
-      ko: {
-        name: "등심 탕수육",
-        desc: "신선한 돼지 등심을 두 번 튀겨 겉은 바삭하고 속은 촉촉하게 완성한 뒤, 과일 향 감도는 새콤달콤 특제 소스를 곁들인 한국관 최고 인기 요리."
-      },
-      en: {
-        name: "Deungsim Tangsuyuk",
-        desc: "Crisp double-fried pork sirloin strips paired with our bright, house-simmered amber sweet-and-sour glaze with wood ear mushrooms and pineapple."
-      },
-      zh: {
-        name: "韩式里脊糖醋肉",
-        desc: "精选猪里脊二次酥炸至金黄酥脆，搭配清甜酸香的秘制糖醋汁与木耳鲜果，外酥里嫩。"
-      }
+      subLabel: "등심탕수육 · 里脊糖醋肉",
+      ko: { name: "등심탕수육", desc: "두툼한 돼지 등심을 바삭하게 튀겨 새콤달콤한 특제 소스와 함께 내는 한국관 최고 인기 요리." },
+      en: { name: "Deungsim Tangsuyuk", desc: "Sweet and sour pork sirloin." },
+      zh: { name: "韩式里脊糖醋肉", desc: "精选猪里脊外酥里嫩，佐特调酸甜糖醋汁。" },
+      allergens: { ko: "밀, 돼지고기, 계란", en: "Wheat, Pork, Egg", zh: "小麦、猪肉、鸡蛋" }
     },
     {
-      id: "kkanpunggi",
-      category: "wok",
+      id: "d2",
+      code: "D2",
+      category: "dish",
       signature: true,
       featuredPhoto: "./assets/images/dish-kkanpunggi.jpg",
-      spicy: 2,
+      spicy: 1,
       vegOption: false,
       sharing: true,
       sizes: [
-        { code: "S", labelKo: "소 (S)", labelEn: "Small", labelZh: "小份", price: 34.0 },
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 46.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 58.0 }
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 39 },
+        { code: "XL", labelKo: "특대 (XL · D8)", labelEn: "X-Large (XL · D8)", labelZh: "超大份 (XL · D8)", price: 65 }
       ],
-      extras: ["extraSpicy"],
-      allergens: { ko: "밀, 대두, 닭고기, 땅콩(토핑 제거 가능)", en: "Wheat, Soy, Chicken, Peanuts (optional)", zh: "小麦、大豆、鸡肉、花生（可去）" },
       subLabel: "깐풍기 · 乾烹雞",
-      ko: {
-        name: "매콤달콤 깐풍기",
-        desc: "바삭하게 튀긴 닭다리살을 다진 마늘, 건고추, 파와 함께 특제 간장 소스에 빠르게 볶아내어 맥주 안주로도 완벽한 시그니처 요리."
-      },
-      en: {
-        name: "Crispy Garlic Kkanpunggi",
-        desc: "Golden crunchy chicken thigh pieces flash-tossed with garlic, dried red chilies, scallions, and an aromatic tangy sweet-spicy glaze."
-      },
-      zh: {
-        name: "招牌干烹鸡",
-        desc: "酥脆鸡腿块配蒜末、干辣椒与葱段，以酸甜微辣酱汁大火快炒收汁，香气扑鼻。"
-      }
+      ko: { name: "깐풍기", desc: "바삭하게 튀긴 닭고기를 마늘, 건고추, 매콤달콤한 특제 깐풍 소스에 볶아낸 요리." },
+      en: { name: "Kkanpunggi", desc: "Sweet and spicy chicken." },
+      zh: { name: "招牌干烹鸡", desc: "酥脆鸡块配酸甜微辣蒜香干烹汁大火快炒。" },
+      allergens: { ko: "밀, 닭고기, 대두", en: "Wheat, Chicken, Soy", zh: "小麦、鸡肉、大豆" }
     },
     {
-      id: "kkanpung-prawns",
-      category: "wok",
-      signature: false,
-      spicy: 2,
-      vegOption: false,
-      sharing: true,
-      sizes: [
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 45.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 59.0 }
-      ],
-      extras: ["extraSpicy"],
-      allergens: { ko: "갑각류(새우), 밀, 대두", en: "Prawns, Wheat, Soy", zh: "虾、小麦、大豆" },
-      subLabel: "깐풍새우 · 乾烹大蝦",
-      ko: {
-        name: "깐풍 왕새우",
-        desc: "통통한 왕새우를 얇게 튀겨내어 향긋한 마늘과 매콤달콤한 깐풍 소스에 윤기 있게 버무려낸 해산물 인기 요리."
-      },
-      en: {
-        name: "Kkanpung King Prawns",
-        desc: "Lightly battered whole king prawns wok-glazed in fragrant garlic, ginger, spring onion, and sweet-chili reduction."
-      },
-      zh: {
-        name: "干烹大虾",
-        desc: "饱满大虾裹薄粉炸至酥脆，以葱姜蒜与香辣甜酸汁大火翻炒而成。"
-      }
-    },
-    {
-      id: "chili-prawns",
-      category: "wok",
+      id: "d3",
+      code: "D3",
+      category: "dish",
       signature: false,
       spicy: 1,
       vegOption: false,
       sharing: true,
       sizes: [
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 45.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 59.0 }
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 39 },
+        { code: "XL", labelKo: "특대 (XL · D8)", labelEn: "X-Large (XL · D8)", labelZh: "超大份 (XL · D8)", price: 65 }
       ],
-      extras: [],
-      allergens: { ko: "갑각류(새우), 밀, 계란", en: "Prawns, Wheat, Egg", zh: "虾、小麦、鸡蛋" },
-      subLabel: "칠리새우 · 乾燒明蝦",
-      ko: {
-        name: "크리스피 칠리새우",
-        desc: "바삭한 왕새우 튀김에 감칠맛 나는 달콤매콤 중화 칠리 소스를 듬뿍 입혀 남녀노소 모두 즐기는 일품 요리."
-      },
-      en: {
-        name: "Sweet Chili King Prawns",
-        desc: "Crisp king prawns coated in a velvety, sweet-tangy tomato chili glaze with aromatic garlic and shallots."
-      },
-      zh: {
-        name: "干烧辣椒大虾",
-        desc: "酥脆大虾裹以酸甜微辣的中式干烧汁，老少皆宜。"
-      }
+      subLabel: "깐풍육 · 乾烹豬肉",
+      ko: { name: "깐풍육", desc: "바삭한 돼지고기 튀김을 향긋하고 매콤달콤한 깐풍 소스에 볶아낸 요리." },
+      en: { name: "Kkanpungyuk", desc: "Sweet and spicy pork." },
+      zh: { name: "干烹肉", desc: "酥脆猪肉块以香辣酸甜干烹酱汁猛火收汁。" },
+      allergens: { ko: "밀, 돼지고기, 대두", en: "Wheat, Pork, Soy", zh: "小麦、猪肉、大豆" }
     },
     {
-      id: "palbochae",
-      category: "wok",
+      id: "d4",
+      code: "D4",
+      category: "dish",
       signature: false,
       spicy: 1,
       vegOption: false,
       sharing: true,
       sizes: [
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 48.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 64.0 }
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 42 },
+        { code: "XL", labelKo: "특대 (XL · D8)", labelEn: "X-Large (XL · D8)", labelZh: "超大份 (XL · D8)", price: 65 }
       ],
-      extras: ["steamedRice"],
-      allergens: { ko: "갑각류, 연체류, 굴소스, 대두", en: "Shellfish, Oyster Sauce, Soy", zh: "海鲜、蚝油、大豆" },
-      subLabel: "팔보채 · 八寶菜",
-      ko: {
-        name: "일품 팔보채",
-        desc: "새우, 오징어, 관자, 해삼, 표고버섯, 청경채 등 여덟 가지 귀한 식재료를 고추기름과 특제 굴소스에 볶아낸 정통 중화 요리."
-      },
-      en: {
-        name: "Palbochae (Eight Treasures)",
-        desc: "A prized medley of prawns, calamari, scallops, mushrooms, and crisp greens wok-tossed in glossy chili-oil oyster glaze."
-      },
-      zh: {
-        name: "一品八宝菜",
-        desc: "鲜虾、鱿鱼、干贝、菌菇与时蔬猛火翻炒，裹以微辣红油芡汁，鲜香丰盛。"
-      }
+      subLabel: "깐쇼새우 · 乾燒明蝦",
+      ko: { name: "깐쇼새우", desc: "통통한 새우를 바삭하게 튀겨 달콤매콤한 칠리 깐쇼 소스에 버무린 인기 새우 요리." },
+      en: { name: "Kkansyo Saeu", desc: "Sweet and spicy shrimp." },
+      zh: { name: "干烧辣椒大虾", desc: "弹牙大虾酥炸后裹以酸甜微辣干烧汁。" },
+      allergens: { ko: "갑각류(새우), 밀, 대두", en: "Shrimp, Wheat, Soy", zh: "虾、小麦、大豆" }
     },
     {
-      id: "yangjangpi",
-      category: "wok",
-      signature: false,
-      spicy: 1,
-      vegOption: false,
-      sharing: true,
-      sizes: [
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 46.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 62.0 }
-      ],
-      extras: [],
-      allergens: { ko: "갑각류, 연체류, 겨자, 대두", en: "Shellfish, Mustard, Soy", zh: "海鲜、芥末、大豆" },
-      subLabel: "양장피 · 兩張皮",
-      ko: {
-        name: "오색 양장피",
-        desc: "쫄깃한 양장피 위에 해산물, 오이, 목이버섯, 고기볶음을 정갈히 둘러 담고 코끝이 찡한 특제 겨자 소스에 비벼 먹는 고급 냉채."
-      },
-      en: {
-        name: "Yangjangpi Mustard Platter",
-        desc: "Silky mung-bean starch sheets ringed by seafood, shredded pork, and crisp colourful vegetables, tossed tableside with punchy house mustard."
-      },
-      zh: {
-        name: "五彩韩式两张皮",
-        desc: "爽滑粉皮配海鲜、肉丝与五彩鲜蔬，拌入特调辛香芥末汁，清爽开胃。"
-      }
-    },
-    {
-      id: "gochu-japchae",
-      category: "wok",
-      signature: false,
-      spicy: 1,
-      vegOption: false,
-      sharing: true,
-      sizes: [
-        { code: "M", labelKo: "중 (M)", labelEn: "Medium", labelZh: "中份", price: 44.0 },
-        { code: "L", labelKo: "대 (L)", labelEn: "Large", labelZh: "大份", price: 58.0 }
-      ],
-      extras: [],
-      allergens: { ko: "밀(꽃빵), 대두, 돼지고기", en: "Wheat (Buns), Soy, Pork", zh: "小麦（荷叶饼）、大豆、猪肉" },
-      subLabel: "고추잡채와 꽃빵 · 青椒肉絲配花捲",
-      ko: {
-        name: "고추잡채 & 꽃빵",
-        desc: "아삭한 피망, 죽순, 채 썬 돼지고기를 센 불로 볶아내어 따끈하고 폭신한 꽃빵에 싸 먹는 정통 모임 요리."
-      },
-      en: {
-        name: "Gochu Japchae & Steamed Buns",
-        desc: "Shredded pork, crisp green peppers, bamboo shoots, and chives stir-fried in savoury wok sauce, served with fluffy steamed flower buns."
-      },
-      zh: {
-        name: "青椒肉丝配花卷",
-        desc: "青椒丝、冬笋与嫩肉丝大火快炒，搭配松软热腾腾的白花卷，聚餐必点。"
-      }
-    },
-
-    // ==================== KOREAN CLASSICS & HOTPOTS ====================
-    {
-      id: "haemul-jeongol",
-      category: "korean",
-      signature: false,
-      spicy: 2,
-      vegOption: false,
-      sharing: true,
-      sizes: [
-        { code: "M", labelKo: "중 (2-3인)", labelEn: "Medium (2-3)", labelZh: "中锅 (2-3人)", price: 52.0 },
-        { code: "L", labelKo: "대 (3-4인)", labelEn: "Large (3-4)", labelZh: "大锅 (3-4人)", price: 68.0 }
-      ],
-      extras: ["steamedRice"],
-      allergens: { ko: "갑각류, 연체류, 대두", en: "Shellfish, Soy", zh: "海鲜、大豆" },
-      subLabel: "해물전골 · 海鮮火鍋",
-      ko: {
-        name: "얼큰 해물전골",
-        desc: "신선한 각종 해산물과 두부, 버섯, 야채를 얼큰하고 시원한 육수에 끓여 여럿이 나눠 먹는 푸짐한 전골 요리."
-      },
-      en: {
-        name: "Spicy Seafood Jeongol Hotpot",
-        desc: "Bubbling table-side hotpot overflowing with assorted seafood, tofu, mushrooms, and greens in a deeply savoury spicy broth."
-      },
-      zh: {
-        name: "韩式海鲜杂锦火锅",
-        desc: "汇聚多种海鲜、豆腐、菌菇与时蔬，在香辣鲜美的汤底中慢煮共享。"
-      }
-    },
-    {
-      id: "gamjatang",
-      category: "korean",
-      signature: false,
-      spicy: 2,
-      vegOption: false,
-      sharing: true,
-      sizes: [
-        { code: "M", labelKo: "중 (2-3인)", labelEn: "Medium (2-3)", labelZh: "中锅 (2-3人)", price: 48.0 },
-        { code: "L", labelKo: "대 (3-4인)", labelEn: "Large (3-4)", labelZh: "大锅 (3-4人)", price: 64.0 }
-      ],
-      extras: ["steamedRice"],
-      allergens: { ko: "돼지고기, 대두, 들깨", en: "Pork, Soy, Perilla Seed", zh: "猪肉、大豆、紫苏籽" },
-      subLabel: "감자탕 · 豬骨馬鈴薯湯",
-      ko: {
-        name: "구수한 뼈 감자탕",
-        desc: "오랜 시간 푹 고아낸 돼지 등뼈와 포슬포슬한 감자, 우거지, 고소한 들깨가루가 어우러진 깊은 맛의 전골."
-      },
-      en: {
-        name: "Traditional Gamjatang",
-        desc: "Slow-simmered spicy pork neck-bone stew with tender potatoes, napa cabbage, aromatic perilla seeds, and herbs."
-      },
-      zh: {
-        name: "传统韩式土豆脊骨汤",
-        desc: "慢火熬煮的浓郁猪脊骨辣汤，配软糯土豆、白菜干与紫苏籽粉，暖身解馋。"
-      }
-    },
-    {
-      id: "haemul-pajeon",
-      category: "korean",
+      id: "d5",
+      code: "D5",
+      category: "dish",
       signature: false,
       spicy: 0,
       vegOption: false,
       sharing: true,
-      price: 25.0,
-      extras: [],
-      allergens: { ko: "밀, 계란, 갑각류, 연체류", en: "Wheat, Egg, Shellfish", zh: "小麦、鸡蛋、海鲜" },
-      subLabel: "해물파전 · 海鮮蔥餅",
-      ko: {
-        name: "바삭 해물파전",
-        desc: "향긋한 쪽파와 오징어, 새우를 듬뿍 올려 가장자리까지 노릇하고 바삭하게 부쳐낸 정통 해물파전."
-      },
-      en: {
-        name: "Crispy Haemul Pajeon",
-        desc: "Golden crisp-edged Korean savoury pancake packed with prawns, calamari, and fresh scallions, served with soy-vinegar dip."
-      },
-      zh: {
-        name: "酥脆海鲜葱饼",
-        desc: "外焦里嫩的韩式煎饼，铺满鲜虾、鱿鱼与香葱，配特调酱油醋蘸汁。"
-      }
+      sizes: [
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 39 },
+        { code: "XL", labelKo: "특대 (XL · D8)", labelEn: "X-Large (XL · D8)", labelZh: "超大份 (XL · D8)", price: 65 }
+      ],
+      subLabel: "치킨 탕수육 · 糖醋雞肉",
+      ko: { name: "치킨 탕수육", desc: "부드러운 닭고기를 바삭하게 튀겨 새콤달콤 탕수육 소스와 함께 즐기는 요리." },
+      en: { name: "Chicken Tangsuyuk", desc: "Sweet and sour chicken." },
+      zh: { name: "韩式糖醋鸡肉", desc: "香脆鸡肉搭配清甜酸香糖醋汁。" },
+      allergens: { ko: "밀, 닭고기, 계란", en: "Wheat, Chicken, Egg", zh: "小麦、鸡肉、鸡蛋" }
     },
     {
-      id: "jeyuk-bokkeum",
-      category: "korean",
+      id: "d6",
+      code: "D6",
+      category: "dish",
       signature: false,
-      spicy: 2,
+      spicy: 0,
       vegOption: false,
       sharing: true,
-      price: 29.0,
-      extras: ["steamedRice"],
-      allergens: { ko: "돼지고기, 대두, 밀, 참깨", en: "Pork, Soy, Wheat, Sesame", zh: "猪肉、大豆、小麦、芝麻" },
-      subLabel: "제육볶음 · 辣炒豬肉",
-      ko: {
-        name: "불향 제육볶음",
-        desc: "특제 고추장 양념에 재운 돼지고기를 양파, 대파와 함께 센 불에 볶아내어 밥도둑이자 훌륭한 술안주가 되는 메뉴."
-      },
-      en: {
-        name: "Smoky Jeyuk Bokkeum",
-        desc: "Succulent sliced pork stir-fried in smoky gochujang chili glaze with sweet onions, cabbage, and toasted sesame."
-      },
-      zh: {
-        name: "韩式辣炒猪肉",
-        desc: "秘制韩式辣椒酱腌制的猪肉片与洋葱大火快炒，微甜香辣、极富锅气。"
-      }
+      price: 42,
+      subLabel: "크림 새우 · 檸檬奶油大蝦",
+      ko: { name: "크림 새우", desc: "바삭한 새우에 상큼하고 부드러운 레몬 크림 소스를 듬뿍 곁들인 요리." },
+      en: { name: "Cream Shrimp", desc: "Lemon cream sauce with shrimp." },
+      zh: { name: "柠檬奶油虾", desc: "酥脆鲜虾裹满清爽浓郁的柠檬奶油酱。" },
+      allergens: { ko: "갑각류(새우), 유제품, 계란, 밀", en: "Shrimp, Dairy, Egg, Wheat", zh: "虾、乳制品、鸡蛋、小麦" }
     },
-
-    // ==================== HALF & HALF, DUMPLINGS & COMBOS ====================
     {
-      id: "jjam-jja-myeon",
-      category: "combos",
+      id: "d7",
+      code: "D7",
+      category: "dish",
       signature: true,
-      featuredCombo: true,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      price: 65,
+      subLabel: "요리 반반 · 雙拼大菜",
+      ko: { name: "Half & Half (요리 반반)", desc: "D1(등심탕수육), D2(깐풍기), D3(깐풍육), D4(깐쇼새우), D5(치킨탕수육) 중 2가지 선택." },
+      en: { name: "Half & Half", desc: "Two choices from D1, D2, D3, D4, D5." },
+      zh: { name: "招牌大菜双拼", desc: "任选 D1、D2、D3、D4、D5 中两道大菜组合。" },
+      allergens: { ko: "선택 메뉴에 따라 상이", en: "Depends on selected dishes", zh: "视所选菜品而定" }
+    },
+    {
+      id: "d8",
+      code: "D8",
+      category: "dish",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      price: 65,
+      subLabel: "요리 특대 (XL) · 特大份大菜",
+      ko: { name: "Any Dish (XL 특대)", desc: "D1, D2, D3, D4, D5 중 원하시는 요리 1가지를 푸짐한 특대(XL) 사이즈로 즐기세요." },
+      en: { name: "Any Dish (XL)", desc: "Extra-large platter of your choice from D1, D2, D3, D4, or D5." },
+      zh: { name: "任选特大份 (XL)", desc: "D1–D5 中任选一道升级超大分享份量。" },
+      allergens: { ko: "선택 메뉴에 따라 상이", en: "Depends on selected dish", zh: "视所选菜品而定" }
+    },
+
+    // ==================== SOUP (S1–S4) ====================
+    {
+      id: "s1",
+      code: "S1",
+      category: "soup",
+      signature: false,
       spicy: 1,
       vegOption: false,
       sharing: false,
-      price: 23.0,
-      extras: [],
-      allergens: { ko: "밀, 갑각류, 연체류, 돼지고기, 대두", en: "Wheat, Shellfish, Pork, Soy", zh: "小麦、海鲜、猪肉、大豆" },
-      subLabel: "짬짜면 · 炸醬炒碼雙拼麵",
-      ko: {
-        name: "반반 짬짜면",
-        desc: "짜장면과 해물 짬뽕을 한 그릇에 반반씩! 무엇을 먹을지 고민되는 날 가장 현명한 한국식 중화의 클래식."
-      },
-      en: {
-        name: "Jjam-Jja-Myeon (Half & Half)",
-        desc: "Why choose? Enjoy both Classic Jajangmyeon and Smoky Seafood Jjamppong side by side in our iconic split bowl."
-      },
-      zh: {
-        name: "双拼面（炸酱面+海鲜辣汤面）",
-        desc: "一碗尽享经典黑豆炸酱面与香辣海鲜炒码面，专治选择困难症。"
-      }
+      price: 22,
+      subLabel: "얼큰해물순두부 · 香辣海鮮嫩豆腐鍋",
+      ko: { name: "얼큰해물순두부", desc: "신선한 해산물과 몽글몽글한 순두부를 얼큰하게 끓여 공기밥과 함께 내는 찌개." },
+      en: { name: "Spicy Seafood Sundubu", desc: "Spicy seafood and soft bean curd stew with steamed rice." },
+      zh: { name: "香辣海鲜嫩豆腐锅", desc: "鲜辣海鲜与嫩滑豆腐炖煮，附白米饭。" },
+      allergens: { ko: "해산물, 대두, 계란", en: "Seafood, Soy, Egg", zh: "海鲜、大豆、鸡蛋" }
     },
     {
-      id: "tang-jja-myeon",
-      category: "combos",
+      id: "s2",
+      code: "S2",
+      category: "soup",
       signature: false,
-      featuredCombo: true,
-      spicy: 0,
+      spicy: 1,
       vegOption: false,
       sharing: false,
-      price: 26.0,
-      extras: ["sauceSide"],
-      allergens: { ko: "밀, 돼지고기, 계란, 대두", en: "Wheat, Pork, Egg, Soy", zh: "小麦、猪肉、鸡蛋、大豆" },
-      subLabel: "탕짜면 · 糖醋肉炸醬雙拼",
-      ko: {
-        name: "혼밥 추천 탕짜면",
-        desc: "바삭한 등심 탕수육과 진한 짜장면을 혼자서도 부담 없이 즐기는 실속 반반 그릇."
-      },
-      en: {
-        name: "Tang-Jja-Myeon (Pork & Jajang)",
-        desc: "Crispy sweet-and-sour pork sirloin paired with Classic Jajangmyeon in one divided bowl — ideal for solo diners."
-      },
-      zh: {
-        name: "一人食双拼（糖醋肉+炸酱面）",
-        desc: "外酥里嫩的里脊糖醋肉搭配招牌炸酱面，一人也能畅享双倍满足。"
-      }
+      price: 22,
+      subLabel: "김치 & 돼지순두부 · 泡菜豬肉嫩豆腐鍋",
+      ko: { name: "김치 & 돼지순두부", desc: "잘 익은 김치와 돼지고기, 부드러운 순두부가 어우러진 구수하고 얼큰한 찌개 (공기밥 포함)." },
+      en: { name: "Kimchi & Pork Sundubu", desc: "Spicy kimchi & pork with soft bean curd stew with steamed rice." },
+      zh: { name: "泡菜猪肉嫩豆腐锅", desc: "酸辣泡菜、鲜嫩猪肉与豆腐同炖，附白米饭。" },
+      allergens: { ko: "돼지고기, 대두, 김치", en: "Pork, Soy, Kimchi", zh: "猪肉、大豆、泡菜" }
     },
     {
-      id: "gun-mandu",
-      category: "combos",
+      id: "s3",
+      code: "S3",
+      category: "soup",
       signature: false,
-      spicy: 0,
+      spicy: 1,
       vegOption: false,
       sharing: true,
-      price: 14.5,
-      extras: [],
-      allergens: { ko: "밀, 돼지고기, 대두", en: "Wheat, Pork, Soy", zh: "小麦、猪肉、大豆" },
-      subLabel: "군만두 (8pcs) · 黃金煎餃",
-      ko: {
-        name: "수제 스타일 군만두 (8개)",
-        desc: "겉면이 바삭하게 부서질 듯 노릇하게 튀겨내어 짜장면·짬뽕과 최고의 궁합을 자랑하는 중식당 필수 사이드."
-      },
-      en: {
-        name: "Crispy Gun-Mandu (8 pcs)",
-        desc: "Golden pan-crisped pork and chive dumplings with shattering crunch, served with tangy soy-vinegar dipping sauce."
-      },
-      zh: {
-        name: "黄金脆皮煎饺（8只）",
-        desc: "外皮焦香酥脆、内馅多汁，是搭配炸酱面与辣汤面的黄金拍档。"
-      }
+      price: 22,
+      subLabel: "짬뽕 국물 · 海鮮炒碼湯",
+      ko: { name: "짬뽕 국물", desc: "고추와 해산물로 얼큰하고 시원하게 끓여낸 술안주·곁들임용 짬뽕 국물." },
+      en: { name: "Jjamppong Soup", desc: "Spicy seafood soup with chilli peppers." },
+      zh: { name: "香辣海鲜炒码汤（无面）", desc: "鲜辣解腻的海鲜炒码汤，配酒下饭俱佳。" },
+      allergens: { ko: "해산물, 대두", en: "Seafood, Soy", zh: "海鲜、大豆" }
     },
     {
-      id: "combo-a",
-      category: "combos",
-      signature: true,
-      featuredCombo: true,
-      spicy: 0,
-      vegOption: false,
-      sharing: true,
-      price: 62.0,
-      extras: ["sauceSide"],
-      allergens: { ko: "밀, 돼지고기, 갑각류(짬뽕 선택 시), 대두", en: "Wheat, Pork, Shellfish (if Jjamppong), Soy", zh: "小麦、猪肉、海鲜（若选炒码面）、大豆" },
-      subLabel: "커플 세트 A · 糖醋肉雙人套餐",
-      ko: {
-        name: "탕수육 + 면 2그릇 세트 (2인)",
-        desc: "등심 탕수육(소) + 짜장면 또는 해물 짬뽕 중 택 2 + 군만두(4개). 멜버른 한국관의 부동의 베스트셀러 세트."
-      },
-      en: {
-        name: "Couple Set A · Tangsuyuk Feast",
-        desc: "Small Deungsim Tangsuyuk + any 2 bowls of Jajangmyeon or Seafood Jjamppong + 4 crispy Gun-Mandu dumplings."
-      },
-      zh: {
-        name: "人气双人套餐 A（糖醋肉+双面）",
-        desc: "含小份里脊糖醋肉 + 任选2碗炸酱面/海鲜辣汤面 + 4只黄金煎饺，招牌必点组合。"
-      }
-    },
-    {
-      id: "combo-b",
-      category: "combos",
+      id: "s4",
+      code: "S4",
+      category: "soup",
       signature: false,
-      featuredCombo: true,
-      spicy: 2,
+      spicy: 1,
       vegOption: false,
       sharing: true,
-      price: 66.0,
-      extras: [],
-      allergens: { ko: "밀, 닭고기, 갑각류(짬뽕 선택 시), 대두", en: "Wheat, Chicken, Shellfish (if Jjamppong), Soy", zh: "小麦、鸡肉、海鲜（若选炒码面）、大豆" },
-      subLabel: "커플 세트 B · 乾烹雞雙人套餐",
-      ko: {
-        name: "깐풍기 + 면 2그릇 세트 (2인)",
-        desc: "매콤달콤 깐풍기(소) + 짜장면 또는 해물 짬뽕 중 택 2 + 군만두(4개). 불맛과 바삭함을 함께 즐기는 추천 조합."
-      },
-      en: {
-        name: "Couple Set B · Kkanpunggi Feast",
-        desc: "Small Crispy Garlic Kkanpunggi + any 2 bowls of Jajangmyeon or Seafood Jjamppong + 4 crispy Gun-Mandu dumplings."
-      },
-      zh: {
-        name: "人气双人套餐 B（干烹鸡+双面）",
-        desc: "含小份招牌干烹鸡 + 任选2碗炸酱面/海鲜辣汤面 + 4只黄金煎饺，香辣过瘾。"
-      }
+      price: 25,
+      subLabel: "부대찌개 · 部隊鍋",
+      ko: { name: "부대찌개", desc: "햄, 소시지, 김치, 두부, 베이크드 빈을 푸짐하게 넣어 끓여낸 진한 부대찌개." },
+      en: { name: "Budae Jjigae (Army Stew)", desc: "Ham, sausage, kimchi, tofu, beans." },
+      zh: { name: "韩式部队锅", desc: "午餐肉、香肠、泡菜、豆腐与茄汁豆丰富炖煮。" },
+      allergens: { ko: "돼지고기, 대두, 밀, 김치", en: "Pork, Soy, Wheat, Kimchi", zh: "猪肉、大豆、小麦、泡菜" }
     },
 
-    // ==================== DRINKS ====================
+    // ==================== SET MENU (SA1–SA5) ====================
     {
-      id: "tsingtao",
+      id: "sa1",
+      code: "SA1",
+      category: "set",
+      signature: true,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      price: 35,
+      subLabel: "탕볶짜 · 糖醋肉+炒飯+炸醬麵",
+      ko: { name: "탕볶짜 세트", desc: "등심 탕수육 + 볶음밥 + 짜장면! 세 가지 인기 메뉴를 한 번에 즐기는 실속 세트. (김치볶음밥 변경 +$3)" },
+      en: { name: "Tang-Bokk-Jja", desc: "Sweet and sour pork sirloin, fried rice, and noodles in black bean sauce." },
+      zh: { name: "三拼套餐（糖醋肉+炒饭+炸酱面）", desc: "里脊糖醋肉 + 蛋炒饭 + 黑豆炸酱面超值三合一。（换泡菜炒饭 +$3）" },
+      allergens: { ko: "밀, 돼지고기, 계란, 대두", en: "Wheat, Pork, Egg, Soy", zh: "小麦、猪肉、鸡蛋、大豆" }
+    },
+    {
+      id: "sa2",
+      code: "SA2",
+      category: "set",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 40,
+      subLabel: "탕볶짬 · 糖醋肉+炒飯+海鲜辣湯麵",
+      ko: { name: "탕볶짬 세트", desc: "등심 탕수육 + 볶음밥 + 얼큰한 해물 짬뽕을 함께 즐기는 푸짐한 세트. (김치볶음밥 변경 +$3)" },
+      en: { name: "Tang-Bokk-Jjam", desc: "Sweet and sour pork sirloin, fried rice, and spicy seafood noodle soup." },
+      zh: { name: "三拼套餐（糖醋肉+炒饭+海鲜辣汤面）", desc: "里脊糖醋肉 + 蛋炒饭 + 香辣海鲜炒码面。（换泡菜炒饭 +$3）" },
+      allergens: { ko: "밀, 돼지고기, 해산물, 계란, 대두", en: "Wheat, Pork, Seafood, Egg, Soy", zh: "小麦、猪肉、海鲜、鸡蛋、大豆" }
+    },
+    {
+      id: "sa3",
+      code: "SA3",
+      category: "set",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 35,
+      subLabel: "깐볶짜 · 乾烹雞+炒飯+炸醬麵",
+      ko: { name: "깐볶짜 세트", desc: "매콤달콤 깐풍기 + 볶음밥 + 짜장면 구성의 인기 세트. (김치볶음밥 변경 +$3)" },
+      en: { name: "Kkan-Bokk-Jja", desc: "Sweet and spicy chicken, fried rice, and noodles in black bean sauce." },
+      zh: { name: "三拼套餐（干烹鸡+炒饭+炸酱面）", desc: "酸甜香辣干烹鸡 + 蛋炒饭 + 经典炸酱面。（换泡菜炒饭 +$3）" },
+      allergens: { ko: "밀, 닭고기, 돼지고기, 계란, 대두", en: "Wheat, Chicken, Pork, Egg, Soy", zh: "小麦、鸡肉、猪肉、鸡蛋、大豆" }
+    },
+    {
+      id: "sa4",
+      code: "SA4",
+      category: "set",
+      signature: false,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 40,
+      subLabel: "깐볶짬 · 乾烹雞+炒飯+海鲜辣湯麵",
+      ko: { name: "깐볶짬 세트", desc: "매콤달콤 깐풍기 + 볶음밥 + 얼큰한 해물 짬뽕 세트. (김치볶음밥 변경 +$3)" },
+      en: { name: "Kkan-Bokk-Jjam", desc: "Sweet and spicy chicken, fried rice, and spicy seafood noodle soup." },
+      zh: { name: "三拼套餐（干烹鸡+炒饭+海鲜辣汤面）", desc: "香辣干烹鸡 + 蛋炒饭 + 香辣海鲜炒码面。（换泡菜炒饭 +$3）" },
+      allergens: { ko: "밀, 닭고기, 해산물, 계란, 대두", en: "Wheat, Chicken, Seafood, Egg, Soy", zh: "小麦、鸡肉、海鲜、鸡蛋、大豆" }
+    },
+    {
+      id: "sa5",
+      code: "SA5",
+      category: "set",
+      signature: true,
+      spicy: 1,
+      vegOption: false,
+      sharing: true,
+      price: 40,
+      subLabel: "탕 or 깐짬짜 · 糖醋肉/乾烹雞+雙拼麵",
+      ko: { name: "탕 or 깐짬짜 세트", desc: "등심 탕수육 또는 깐풍기 중 택 1 + 짜장면 + 해물 짬뽕을 모두 맛보는 완전체 세트." },
+      en: { name: "Tang or Kkan-Jjam-Jja", desc: "Sweet and sour pork sirloin or chicken, plus noodles in black bean sauce and spicy seafood noodle soup." },
+      zh: { name: "全明星套餐（糖醋肉/干烹鸡+炸酱面+辣汤面）", desc: "里脊糖醋肉或干烹鸡任选其一，配炸酱面与海鲜辣汤面。" },
+      allergens: { ko: "밀, 돼지고기/닭고기, 해산물, 대두", en: "Wheat, Pork/Chicken, Seafood, Soy", zh: "小麦、猪肉/鸡肉、海鲜、大豆" }
+    },
+
+    // ==================== CHICKEN (C1–C3) ====================
+    {
+      id: "c1",
+      code: "C1",
+      category: "chicken",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      sizes: [
+        { code: "M", labelKo: "중 (M)", labelEn: "Medium (M)", labelZh: "中份 (M)", price: 25 },
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 35 }
+      ],
+      subLabel: "순살 치킨 · 無骨韓式炸雞",
+      ko: { name: "순살 치킨", desc: "양념(Sweet chilli), 매운 양념(Spicy chilli), 간장마늘(Soy garlic) 중 선택하는 바삭한 순살 치킨." },
+      en: { name: "Boneless Fried Chicken", desc: "Choice of Sweet chilli, Spicy chilli, or Soy garlic." },
+      zh: { name: "韩式无骨炸鸡", desc: "可选甜辣、香辣或蒜香酱油口味，外脆多汁。" },
+      allergens: { ko: "밀, 닭고기, 대두", en: "Wheat, Chicken, Soy", zh: "小麦、鸡肉、大豆" }
+    },
+    {
+      id: "c2",
+      code: "C2",
+      category: "chicken",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      sizes: [
+        { code: "M", labelKo: "중 (M)", labelEn: "Medium (M)", labelZh: "中份 (M)", price: 26 },
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 36 }
+      ],
+      subLabel: "스노우 치즈 순살 치킨 · 雪花芝士炸雞",
+      ko: { name: "스노우 치즈 순살 치킨", desc: "달콤짭짤한 스노우 치즈 시즈닝을 눈처럼 듬뿍 뿌린 바삭한 순살 치킨." },
+      en: { name: "Snow Cheese Boneless Chicken", desc: "Snow cheese boneless chicken." },
+      zh: { name: "雪花芝士无骨炸鸡", desc: "裹满香甜咸鲜雪花芝士粉的酥脆无骨炸鸡。" },
+      allergens: { ko: "밀, 닭고기, 유제품(치즈)", en: "Wheat, Chicken, Dairy", zh: "小麦、鸡肉、乳制品" }
+    },
+    {
+      id: "c3",
+      code: "C3",
+      category: "chicken",
+      signature: false,
+      spicy: 0,
+      vegOption: false,
+      sharing: true,
+      sizes: [
+        { code: "M", labelKo: "중 (M)", labelEn: "Medium (M)", labelZh: "中份 (M)", price: 28 },
+        { code: "L", labelKo: "대 (L)", labelEn: "Large (L)", labelZh: "大份 (L)", price: 38 }
+      ],
+      subLabel: "양파 순살 치킨 · 洋蔥檸檬奶油炸雞",
+      ko: { name: "양파 순살 치킨", desc: "아삭한 생양파 슬라이스와 상큼한 레몬 크림 소스를 듬뿍 올린 순살 치킨." },
+      en: { name: "Onion Lemon Cream Chicken", desc: "Onion lemon cream boneless chicken." },
+      zh: { name: "洋葱柠檬奶油无骨炸鸡", desc: "爽口鲜洋葱丝搭配清爽柠檬奶油酱无骨炸鸡。" },
+      allergens: { ko: "밀, 닭고기, 유제품, 계란", en: "Wheat, Chicken, Dairy, Egg", zh: "小麦、鸡肉、乳制品、鸡蛋" }
+    },
+
+    // ==================== SOFT DRINK & DRINKS ====================
+    {
+      id: "dr-coke",
+      code: "DR1",
       category: "drinks",
       signature: false,
       spicy: 0,
       vegOption: true,
       sharing: false,
-      price: 9.5,
-      extras: [],
-      allergens: { ko: "보리 맥아 (글루텐)", en: "Barley Malt (Gluten)", zh: "大麦芽（麸质）" },
-      subLabel: "칭따오 맥주 · 青島啤酒",
-      ko: {
-        name: "칭따오 라거 (330ml)",
-        desc: "기름진 중화요리의 뒷맛을 깔끔하게 잡아주는 청량하고 가벼운 라거 맥주."
-      },
-      en: {
-        name: "Tsingtao Lager (330ml)",
-        desc: "Crisp, refreshing Chinese lager brewed with pure spring water — the classic companion to Tangsuyuk and Kkanpunggi."
-      },
-      zh: {
-        name: "青岛啤酒（330ml）",
-        desc: "清爽顺口的经典拉格啤酒，配热炒与糖醋肉解腻绝佳。"
-      }
+      price: 4,
+      subLabel: "Soft Drink · 軟飲",
+      ko: { name: "콜라 (Coke)", desc: "시원한 코카콜라 캔." },
+      en: { name: "Coke", desc: "Chilled Coca-Cola can." },
+      zh: { name: "可口可乐 (Coke)", desc: "冰镇罐装可口可乐。" },
+      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" }
     },
     {
-      id: "soju",
-      category: "drinks",
-      signature: false,
-      spicy: 0,
-      vegOption: true,
-      sharing: true,
-      price: 16.0,
-      extras: [],
-      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" },
-      subLabel: "소주 · 韓國燒酒",
-      ko: {
-        name: "참이슬 / 진로 소주 (360ml)",
-        desc: "얼큰한 짬뽕 국물이나 해물전골에 곁들이기 좋은 깔끔한 한국 소주 (오리지널 / 프레쉬 / 과일맛)."
-      },
-      en: {
-        name: "Korean Soju (360ml)",
-        desc: "Chilled Korean soju — choose Classic, Fresh, or Fruit-infused (Peach, Green Grape, Plum) to pair with spicy hotpots."
-      },
-      zh: {
-        name: "韩国真露烧酒（360ml）",
-        desc: "冰镇清爽的韩国烧酒（原味/清香/青提/水蜜桃），配海鲜火锅绝配。"
-      }
-    },
-    {
-      id: "yantai-baijiu",
-      category: "drinks",
-      signature: false,
-      spicy: 0,
-      vegOption: true,
-      sharing: true,
-      price: 26.0,
-      extras: [],
-      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" },
-      subLabel: "연태고량주 · 煙台古釀",
-      ko: {
-        name: "연태고량주 (250ml)",
-        desc: "은은한 파인애플과 배 향기가 감돌며 목 넘김이 부드러운 정통 중식 백주. 팔보채·양장피와 환상의 궁합."
-      },
-      en: {
-        name: "Yantai Baijiu (250ml)",
-        desc: "Fragrant traditional Chinese sorghum spirit with delicate pear and pineapple notes — pairs wonderfully with Palbochae."
-      },
-      zh: {
-        name: "烟台古酿高粱酒（250ml）",
-        desc: "果香幽雅、入口绵柔，搭配八宝菜与两张皮回味悠长。"
-      }
-    },
-    {
-      id: "roasted-barley-tea",
+      id: "dr-cokezero",
+      code: "DR2",
       category: "drinks",
       signature: false,
       spicy: 0,
       vegOption: true,
       sharing: false,
-      price: 4.5,
-      extras: [],
-      allergens: { ko: "보리", en: "Barley", zh: "大麦" },
-      subLabel: "구수한 보리차 / 탄산음료 · 大麥茶 / 軟飲",
-      ko: {
-        name: "아이스 보리차 · 자스민차 · 탄산음료",
-        desc: "구수하게 우려낸 보리차, 향긋한 자스민차 또는 코카콜라·스프라이트·배음료 중 선택하실 수 있습니다."
-      },
-      en: {
-        name: "Iced Barley Tea / Jasmine / Soft Drinks",
-        desc: "House-brewed roasted barley tea, fragrant jasmine tea, Korean pear juice, or chilled Coke / Sprite."
-      },
-      zh: {
-        name: "冰大麦茶 / 茉莉花茶 / 软饮",
-        desc: "店内现泡大麦茶、清香茉莉花茶、韩国梨汁或冰镇可乐/雪碧。"
-      }
+      price: 4,
+      subLabel: "Soft Drink · 軟飲",
+      ko: { name: "콜라 제로 (Coke Zero)", desc: "부담 없이 깔끔한 코카콜라 제로." },
+      en: { name: "Coke Zero", desc: "Chilled Coca-Cola Zero Sugar can." },
+      zh: { name: "无糖可乐 (Coke Zero)", desc: "冰镇无糖可乐。" },
+      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" }
+    },
+    {
+      id: "dr-sprite",
+      code: "DR3",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 4,
+      subLabel: "Soft Drink · 軟飲",
+      ko: { name: "스프라이트 (Sprite)", desc: "청량한 레몬 라임 탄산음료." },
+      en: { name: "Sprite", desc: "Chilled Sprite can." },
+      zh: { name: "雪碧 (Sprite)", desc: "冰镇清爽雪碧。" },
+      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" }
+    },
+    {
+      id: "dr-milkis",
+      code: "DR4",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 4,
+      subLabel: "Soft Drink · 韓國飲品",
+      ko: { name: "밀키스 (Milkis)", desc: "부드럽고 달콤한 한국 대표 밀크 탄산음료." },
+      en: { name: "Milkis", desc: "Korean creamy milk & yogurt soda." },
+      zh: { name: "乐天牛奶苏打 (Milkis)", desc: "柔和顺口的韩国人气牛奶碳酸饮料。" },
+      allergens: { ko: "유제품(우유)", en: "Milk", zh: "乳制品" }
+    },
+    {
+      id: "dr-coolpis",
+      code: "DR5",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 4,
+      subLabel: "Soft Drink · 韓國飲品",
+      ko: { name: "쿨피스 (Coolpis)", desc: "매운 짬뽕·떡볶이와 최고의 궁합을 자랑하는 달콤한 음료." },
+      en: { name: "Coolpis", desc: "Sweet Korean fruit drink — great with spicy dishes." },
+      zh: { name: "韩国 Coolpis 果汁", desc: "香甜解辣，搭配辣汤面和炒年糕绝佳。" },
+      allergens: { ko: "유제품(소량)", en: "Contains milk derivatives", zh: "含微量乳制品" }
+    },
+    {
+      id: "dr-bongbong",
+      code: "DR6",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 3,
+      subLabel: "Soft Drink · 韓國果汁",
+      ko: { name: "봉봉 포도 (Korean Green Grape)", desc: "탱글한 청포도 알갱이가 씹히는 한국 인기 과일 음료." },
+      en: { name: "Korean Green Grape (Bong Bong)", desc: "Korean green grape juice with whole peeled grapes." },
+      zh: { name: "韩国青葡萄果肉果汁 (Bong Bong)", desc: "含饱满青葡萄果肉的经典韩国果汁。" },
+      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" }
+    },
+    {
+      id: "dr-pear",
+      code: "DR7",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 3,
+      subLabel: "Soft Drink · 韓國果汁",
+      ko: { name: "갈아만든 배 (Korean Pear Juice)", desc: "시원하고 달콤한 한국 배 과즙 음료." },
+      en: { name: "Korean Pear Juice (IdH)", desc: "Refreshing sweet Korean crushed pear juice." },
+      zh: { name: "韩国鲜梨汁 (갈아만든 배)", desc: "清甜爽口的经典韩国梨汁。" },
+      allergens: { ko: "해당 없음", en: "None", zh: "无常见过敏原" }
+    },
+    {
+      id: "dr-soju-grape",
+      code: "AL1",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: true,
+      price: 16,
+      subLabel: "Alcohol · 韓國燒酒 (18+)",
+      ko: { name: "과일 소주 — 청포도", desc: "상큼하고 달콤한 청포도 맛 한국 소주." },
+      en: { name: "Korean Flavour Soju — Green Grape", desc: "Chilled green grape flavoured Korean soju." },
+      zh: { name: "韩国青葡萄味烧酒", desc: "清甜果香的冰镇青葡萄味烧酒。" },
+      allergens: { ko: "주류 (18세 이상)", en: "Alcohol (18+)", zh: "含酒精（18岁以上）" }
+    },
+    {
+      id: "dr-soju-grapefruit",
+      code: "AL2",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: true,
+      price: 16,
+      subLabel: "Alcohol · 韓國燒酒 (18+)",
+      ko: { name: "과일 소주 — 자몽", desc: "상큼쌉쌀한 자몽 맛 한국 소주." },
+      en: { name: "Korean Flavour Soju — Grapefruit", desc: "Chilled grapefruit flavoured Korean soju." },
+      zh: { name: "韩国西柚味烧酒", desc: "酸甜爽口的冰镇西柚味烧酒。" },
+      allergens: { ko: "주류 (18세 이상)", en: "Alcohol (18+)", zh: "含酒精（18岁以上）" }
+    },
+    {
+      id: "dr-chamisul",
+      code: "AL3",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: true,
+      price: 16,
+      subLabel: "Alcohol · 真露燒酒 (18+)",
+      ko: { name: "참이슬 소주 (Chamisul)", desc: "깔끔한 목 넘김의 대한민국 대표 소주." },
+      en: { name: "Korean Soju — Chamisul", desc: "Classic chilled Chamisul Korean soju." },
+      zh: { name: "韩国真露烧酒 (Chamisul)", desc: "经典纯净顺口的冰镇真露烧酒。" },
+      allergens: { ko: "주류 (18세 이상)", en: "Alcohol (18+)", zh: "含酒精（18岁以上）" }
+    },
+    {
+      id: "dr-cass",
+      code: "AL4",
+      category: "drinks",
+      signature: false,
+      spicy: 0,
+      vegOption: true,
+      sharing: false,
+      price: 7,
+      subLabel: "Alcohol · 韓國啤酒 (18+)",
+      ko: { name: "카스 맥주 (Korean Cass)", desc: "탕수육·치킨과 완벽한 궁합의 청량한 한국 라거 맥주." },
+      en: { name: "Korean Cass Beer", desc: "Crisp, refreshing Korean lager beer." },
+      zh: { name: "韩国 Cass 啤酒", desc: "清爽畅快的韩国经典拉格啤酒，配炸鸡糖醋肉绝配。" },
+      allergens: { ko: "보리 맥아(글루텐), 주류 (18세 이상)", en: "Barley malt (Gluten), Alcohol (18+)", zh: "大麦芽（麸质）、含酒精（18岁以上）" }
     }
   ]
 };

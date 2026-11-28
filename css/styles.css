@@ -1085,6 +1085,29 @@ a {
   font-weight: 600;
 }
 
+.cat-note {
+  margin: -0.4rem 0 1.15rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border-left: 3px solid var(--brass);
+  font-size: 0.84rem;
+  color: var(--text-muted);
+}
+
+.dish-code {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  margin-right: 0.28rem;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
 .menu-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
